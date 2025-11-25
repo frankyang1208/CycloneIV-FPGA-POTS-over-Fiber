@@ -1,0 +1,15 @@
+Warning: Node: div256:inst3|out was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: sync:inst6|out_clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: Ctr:inst7|clk1s:b2v_inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: Ctr:inst15|clk1s:b2v_inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: div128:inst21|div128 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: div256:inst3|out was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: sync:inst6|out_clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: Ctr:inst7|clk1s:b2v_inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: Ctr:inst15|clk1s:b2v_inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: div128:inst21|div128 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: div256:inst3|out was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: sync:inst6|out_clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: Ctr:inst7|clk1s:b2v_inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: Ctr:inst15|clk1s:b2v_inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: div128:inst21|div128 was determined to be a clock but was found without an associated clock assignment.

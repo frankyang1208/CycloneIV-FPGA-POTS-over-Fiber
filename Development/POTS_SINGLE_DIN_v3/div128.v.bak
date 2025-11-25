@@ -1,0 +1,15 @@
+module div128( output reg div128,
+             input clk_in
+             ); 
+           
+
+reg [6:0] cnt;
+			  
+always @(posedge clk_in) 
+begin
+     cnt  <= cnt+ 7'd1;
+     div128 <= cnt[6];
+end
+
+
+endmodule          

@@ -1,0 +1,86 @@
+--2008 课程设计--
+--pcm编解码芯片tp3067控制--
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.STD_LOGIC_ARITH.ALL;
+use IEEE.STD_LOGIC_UNSIGNED.ALL;
+
+entity pcm_con is
+    Port ( clk : in std_logic;  --8.192MHz时钟输入--
+	cp_out : out std_logic; --2.045MHz时钟输出--
+       pcm_in  : in std_logic;  --pcm波输入 接收通道--
+
+
+         to_Dr : out std_logic; --接3067 解码输入端--
+
+        decode : out std_logic; --8KHz解码帧同步信号--
+
+     decode_en : in std_logic;  --解码允许信号--
+
+       code_de : in std_logic_vector(7 downto 0));
+             ----设定解码帧同步码----
+end pcm_con;
+
+
+architecture Behavioral of pcm_con is
+signal decod : std_logic;
+signal clk_sys : std_logic;
+signal sreg: STD_LOGIC_vector(7 downto 0);
+      ----8位移位寄存器----
+
+begin
+
+decode <= decod;
+cp_out <= clk_sys;
+PROCESS (clk)
+VARIABLE tem : INTEGER RANGE 0 TO 1;
+BEGIN
+IF (clk'EVENT AND clk = '1') THEN
+if tem =1 then
+tem := 0;
+else
+clk_sys <= not clk_sys;
+tem := tem + 1;
+end if; 
+end if;
+END PROCESS;
+
+PROCESS (clk_sys)
+VARIABLE cnt : INTEGER RANGE 0 TO 8;
+begin
+if (clk_sys'event and clk_sys='1') then
+if decode_en ='1' then
+sreg(7 downto 1)<=sreg(6 downto 0);
+sreg(0)<=pcm_in;
+end if;
+
+
+if (cnt<8) then
+cnt:=cnt + 1;
+else
+cnt := 8;
+end if;
+
+
+
+ if (sreg = code_de) then
+decod <= '1';
+cnt:=0;
+ else
+ decod <= '0';
+end if;
+end if;
+
+
+if (cnt>7) then
+to_Dr <= 'Z';
+else
+to_Dr <= pcm_in;
+end if; 
+
+
+end process;
+
+end Behavioral;
+

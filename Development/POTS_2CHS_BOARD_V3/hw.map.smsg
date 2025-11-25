@@ -1,0 +1,11 @@
+Warning (10268): Verilog HDL information at piso1.v(22): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at transmitter.v(41): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at sipo.v(16): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at receiver.v(45): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at piso.v(17): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at recv_4heads.v(42): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at trans_4heads.v(24): always construct contains both blocking and non-blocking assignments
+Warning: Output pins are stuck at VCC or GND
+Warning: Node: div256:inst9|out was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: rxmodule:inst6|bitsync_low:inst1|out_clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: rxmodule:inst6|bitsync:inst6|inst5 was determined to be a clock but was found without an associated clock assignment.

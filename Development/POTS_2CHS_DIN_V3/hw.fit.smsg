@@ -1,0 +1,15 @@
+Warning: Node: div256:inst9|out was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: rxmodule:inst6|bitsync_low:inst1|DFF_inst5 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: rxmodule:inst6|high_bitsync:inst3|inst5 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: phonectr:inst4|clk1s:inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: phonectr:inst7|clk1s:inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: div128:inst5|div128 was determined to be a clock but was found without an associated clock assignment.
+Extra Info: Performing register packing on registers with non-logic cell location assignments
+Extra Info: Completed register packing on registers with non-logic cell location assignments
+Extra Info: Started Fast Input/Output/OE register processing
+Extra Info: Finished Fast Input/Output/OE register processing
+Extra Info: Moving registers into I/O cells, Multiplier Blocks, and RAM blocks to improve timing and density
+Extra Info: Finished moving registers into I/O cells, Multiplier Blocks, and RAM blocks
+Warning: PLL "clk:inst|PLL:b2v_inst1|altpll:altpll_component|PLL_altpll:auto_generated|pll1" output port clk[1] feeds output pin "MCX~output" via non-dedicated routing -- jitter performance depends on switching rate of other design elements. Use PLL dedicated clock outputs to ensure jitter performance
+Warning: PLL "clk:inst|PLL:b2v_inst1|altpll:altpll_component|PLL_altpll:auto_generated|pll1" output port clk[1] feeds output pin "MC~output" via non-dedicated routing -- jitter performance depends on switching rate of other design elements. Use PLL dedicated clock outputs to ensure jitter performance
+Warning: PLL "clk:inst|PLL:b2v_inst1|altpll:altpll_component|PLL_altpll:auto_generated|pll1" output port clk[1] feeds output pin "MCR~output" via non-dedicated routing -- jitter performance depends on switching rate of other design elements. Use PLL dedicated clock outputs to ensure jitter performance

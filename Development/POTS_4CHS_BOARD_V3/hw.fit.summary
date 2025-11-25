@@ -1,0 +1,16 @@
+Fitter Status : Successful - Thu Feb 11 11:41:12 2021
+Quartus II 64-Bit Version : 11.0 Build 208 07/03/2011 SP 1 SJ Full Version
+Revision Name : hw
+Top-level Entity Name : hw
+Family : Cyclone IV E
+Device : EP4CE6E22I7
+Timing Models : Final
+Total logic elements : 1,469 / 6,272 ( 23 % )
+    Total combinational functions : 1,172 / 6,272 ( 19 % )
+    Dedicated logic registers : 911 / 6,272 ( 15 % )
+Total registers : 911
+Total pins : 75 / 92 ( 82 % )
+Total virtual pins : 0
+Total memory bits : 2,048 / 276,480 ( < 1 % )
+Embedded Multiplier 9-bit elements : 0 / 30 ( 0 % )
+Total PLLs : 1 / 2 ( 50 % )

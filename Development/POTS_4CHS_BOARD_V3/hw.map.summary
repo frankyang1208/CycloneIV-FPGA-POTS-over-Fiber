@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Thu Feb 11 11:40:38 2021
+Quartus II 64-Bit Version : 11.0 Build 208 07/03/2011 SP 1 SJ Full Version
+Revision Name : hw
+Top-level Entity Name : hw
+Family : Cyclone IV E
+Total logic elements : 1,483
+    Total combinational functions : 1,163
+    Dedicated logic registers : 886
+Total registers : 886
+Total pins : 75
+Total virtual pins : 0
+Total memory bits : 2,048
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 1

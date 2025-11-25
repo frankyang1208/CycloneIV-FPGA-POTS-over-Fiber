@@ -1,0 +1,2145 @@
+|hw
+FXS_CS => Ctr:inst7.fxs_cs
+FXS_CS => phone_task:inst5.b_type
+FXS_CS => checkcutoff:inst19.b_type
+FXS_CS => txmodule:inst4.b
+FIBER_STATUS => rxmodule:inst9.status
+FIBER_STATUS => conn_ctr:inst16.conn
+FIBER_STATUS => FIBERLED.DATAIN
+FIBER_STATUS => ALARM.DATAIN
+FIBER_STATUS => inst11.IN1
+CLOCK => clk:inst.iclk
+RX_END => rxmodule:inst9.rx
+SHK2_CH1 => Ctr:inst7.fshk2
+SHK2_CH1 => checkcutoff:inst19.shk_ch1[1]
+SHK2_CH1 => txmodule:inst4.shk_ch1[1]
+SHK1_CH1 => Ctr:inst7.fshk1
+SHK1_CH1 => checkcutoff:inst19.shk_ch1[0]
+SHK1_CH1 => txmodule:inst4.shk_ch1[0]
+IO_IN => inst2.IN0
+IO_IN => txmodule:inst4.io
+DX_CH1 => txmodule:inst4.dx1
+
+
+|hw|conn_ctr:inst16
+conn => inst.IN0
+conn => inst1.IN1
+rci => inst.IN1
+ledi => inst1.IN0
+
+
+|hw|Ctr:inst7
+fxs_cs => SYNTHESIZED_WIRE_10.IN3
+en_ring => en_ring.IN1
+fxo_hook_chg => fxo_hook_chg.IN1
+fshk2 => shk[1].IN2
+fshk1 => shk[0].IN2
+clk => clk8k.IN2
+
+
+|hw|Ctr:inst7|fxoled:b2v_inst
+rc => flash.DATAA
+rc => always0.IN1
+rc => flash.DATAA
+b_type => flash.OUTPUTSELECT
+shk[0] => Equal0.IN1
+shk[1] => Equal0.IN0
+
+
+|hw|Ctr:inst7|hookcheck:b2v_inst11
+shk1 => always0.IN0
+shk2 => always0.IN1
+
+
+|hw|Ctr:inst7|21mux:b2v_inst15
+A => 6.IN0
+S => 6.IN1
+S => 7.IN1
+B => 8.IN0
+
+
+|hw|Ctr:inst7|clk1s:b2v_inst2
+clk8192 => clk~reg0.CLK
+clk8192 => cnt[0].CLK
+clk8192 => cnt[1].CLK
+clk8192 => cnt[2].CLK
+clk8192 => cnt[3].CLK
+clk8192 => cnt[4].CLK
+clk8192 => cnt[5].CLK
+clk8192 => cnt[6].CLK
+clk8192 => cnt[7].CLK
+clk8192 => cnt[8].CLK
+clk8192 => cnt[9].CLK
+clk8192 => cnt[10].CLK
+clk8192 => cnt[11].CLK
+clk8192 => cnt[12].CLK
+
+
+|hw|Ctr:inst7|21mux:b2v_inst21
+A => 6.IN0
+S => 6.IN1
+S => 7.IN1
+B => 8.IN0
+
+
+|hw|Ctr:inst7|ctrled:b2v_inst3
+clk8k => clk10~reg0.CLK
+clk8k => pck_cyc[0].CLK
+clk8k => pck_cyc[1].CLK
+clk8k => pck_cyc[2].CLK
+clk8k => pck_cyc[3].CLK
+clk8k => pck_cyc[4].CLK
+clk8k => pck_cyc[5].CLK
+clk8k => pck_cyc[6].CLK
+clk8k => pck_cyc[7].CLK
+clk8k => pck_cyc[8].CLK
+
+
+|hw|Ctr:inst7|ringctr:b2v_inst8
+clk1s => q[0].CLK
+clk1s => q[1].CLK
+clk1s => q[2].CLK
+clk1s => q[3].CLK
+clk1s => q[4].CLK
+clk1s => q[5].CLK
+enable => ring.OUTPUTSELECT
+enable => q.OUTPUTSELECT
+enable => q.OUTPUTSELECT
+enable => q.OUTPUTSELECT
+enable => q.OUTPUTSELECT
+enable => q.OUTPUTSELECT
+
+
+|hw|phone_task:inst5
+sender_hook[0] => Equal0.IN1
+sender_hook[0] => Equal1.IN1
+sender_hook[1] => Equal0.IN0
+sender_hook[1] => Equal1.IN0
+sender => phone_fsm.OUTPUTSELECT
+sender => phone_fsm.OUTPUTSELECT
+sender => phone_fsm.OUTPUTSELECT
+sender => phone_fsm.OUTPUTSELECT
+sender => ring.OUTPUTSELECT
+sender => fxo_hook.OUTPUTSELECT
+sender => phone_fsm.OUTPUTSELECT
+sender => phone_fsm.OUTPUTSELECT
+sender => phone_fsm.OUTPUTSELECT
+sender => phone_fsm.OUTPUTSELECT
+sender => ring.OUTPUTSELECT
+sender => always0.IN0
+fxs_hook => ring.OUTPUTSELECT
+fxs_hook => phone_fsm.OUTPUTSELECT
+fxs_hook => phone_fsm.OUTPUTSELECT
+fxs_hook => phone_fsm.DATAA
+fxs_hook => Selector1.IN7
+fxs_hook => phone_fsm.DATAA
+fxs_hook => phone_fsm.DATAA
+fxs_hook => phone_fsm.DATAA
+fxs_hook => test~reg0.DATAIN
+b_type => fxo_hook.OUTPUTSELECT
+b_type => phone_fsm.OUTPUTSELECT
+b_type => phone_fsm.OUTPUTSELECT
+b_type => phone_fsm.OUTPUTSELECT
+b_type => phone_fsm.OUTPUTSELECT
+b_type => test~reg0.ENA
+b_type => fxo_hook~reg0.ENA
+b_type => ring~reg0.ENA
+clk => fxo_hook~reg0.CLK
+clk => test~reg0.CLK
+clk => ring~reg0.CLK
+clk => phone_fsm~3.DATAIN
+
+
+|hw|rxmodule:inst9
+status => status.IN5
+clk2m => clk2m.IN2
+clk320 => clk3.IN1
+clk128 => clk2.IN1
+rx => rx.IN4
+clk8k => clk8k.IN1
+
+
+|hw|rxmodule:inst9|rxsel:b2v_inst
+v2 => always0.IN0
+v2 => always0.IN0
+sender_new => sender.DATAB
+dr_new[0] => dr[0].DATAA
+dr_new[1] => dr[1].DATAA
+fsr_new[0] => fsr[0].DATAA
+fsr_new[1] => fsr[1].DATAA
+ch1_shk_new[0] => rx_ch1_shk.DATAB
+ch1_shk_new[1] => rx_ch1_shk.DATAB
+ch2_shk_new[0] => rx_ch2_shk.DATAB
+ch2_shk_new[1] => rx_ch2_shk.DATAB
+io_new => io.DATAA
+v1 => always0.IN1
+v1 => always0.IN1
+sender_old => sender.DATAB
+dr_old[0] => dr[0].DATAB
+dr_old[1] => dr[1].DATAB
+fsr_old[0] => fsr[0].DATAB
+fsr_old[1] => fsr[1].DATAB
+ch1_shk_old[0] => rx_ch1_shk.DATAB
+ch1_shk_old[1] => rx_ch1_shk.DATAB
+ch2_shk_old[0] => rx_ch2_shk.DATAB
+ch2_shk_old[1] => rx_ch2_shk.DATAB
+io_old => io.DATAB
+
+
+|hw|rxmodule:inst9|bitsync_low:b2v_inst1
+code_in => code_in.IN1
+clk_high => clk_high.IN2
+
+
+|hw|rxmodule:inst9|bitsync_low:b2v_inst1|weifen:b2v_inst
+INSIGNAL => SYNTHESIZED_WIRE_0.IN1
+INSIGNAL => SYNTHESIZED_WIRE_5.IN1
+INSIGNAL => DFF_inst.DATAIN
+CLK => D.IN1
+CLK => E.IN0
+CLK_HIGH => DFF_inst2.CLK
+CLK_HIGH => DFF_inst1.CLK
+CLK_HIGH => DFF_inst.CLK
+CONTROL_Q => E.IN1
+
+
+|hw|rxmodule:inst9|bitsync_low:b2v_inst1|kongzhi:b2v_inst1
+D => DFF_inst.DATAIN
+E => DFF_inst2.DATAIN
+G => DFF_inst2.CLK
+G => b2v_inst7.DATAIN
+H => DFF_inst.CLK
+H => b2v_inst6.DATAIN
+
+
+|hw|rxmodule:inst9|bitsync_low:b2v_inst1|shizhongyuan:b2v_inst2
+CLK_HIGH => CLK_HIGH.IN1
+
+
+|hw|rxmodule:inst9|bitsync_low:b2v_inst1|shizhongyuan:b2v_inst2|d:b2v_inst
+d => q~reg0.DATAIN
+d => qn~reg0.DATAIN
+cp => qn~reg0.CLK
+cp => q~reg0.CLK
+
+
+|hw|rxmodule:inst9|bitsync_low:b2v_inst1|div321:b2v_inst6
+clk_in => div32~reg0.CLK
+clk_in => cnt[0].CLK
+clk_in => cnt[1].CLK
+clk_in => cnt[2].CLK
+clk_in => cnt[3].CLK
+clk_in => cnt[4].CLK
+
+
+|hw|rxmodule:inst9|receiver:b2v_inst12
+rx => sender.DATAB
+rx => crc.DATAB
+rx => data1.DATAB
+rx => data0.DATAB
+rx => data2.DATAB
+rx => data2.DATAB
+rx => data2.DATAB
+rx => data2.DATAB
+rx => data2.DATAB
+rx => data2.DATAB
+rx => data2.DATAB
+rx => data2.DATAB
+rx => q[0].DATAIN
+s => v2.OUTPUTSELECT
+clk => io~reg0.CLK
+clk => shk2[0]~reg0.CLK
+clk => shk2[1]~reg0.CLK
+clk => shk1[0]~reg0.CLK
+clk => shk1[1]~reg0.CLK
+clk => data[0]~reg0.CLK
+clk => data[1]~reg0.CLK
+clk => data[2]~reg0.CLK
+clk => data[3]~reg0.CLK
+clk => data[4]~reg0.CLK
+clk => data[5]~reg0.CLK
+clk => data[6]~reg0.CLK
+clk => data[7]~reg0.CLK
+clk => data[8]~reg0.CLK
+clk => data[9]~reg0.CLK
+clk => data[10]~reg0.CLK
+clk => data[11]~reg0.CLK
+clk => data[12]~reg0.CLK
+clk => data[13]~reg0.CLK
+clk => data[14]~reg0.CLK
+clk => data[15]~reg0.CLK
+clk => crc_tmp[0].CLK
+clk => crc_tmp[1].CLK
+clk => crc_tmp[2].CLK
+clk => crc_tmp[3].CLK
+clk => crc_tmp[4].CLK
+clk => crc_tmp[5].CLK
+clk => crc_tmp[6].CLK
+clk => crc_tmp[7].CLK
+clk => crc_tmp[8].CLK
+clk => crc_tmp[9].CLK
+clk => crc_tmp[10].CLK
+clk => crc_tmp[11].CLK
+clk => crc_tmp[12].CLK
+clk => crc_tmp[13].CLK
+clk => crc_tmp[14].CLK
+clk => crc_tmp[15].CLK
+clk => crc[0].CLK
+clk => crc[1].CLK
+clk => crc[2].CLK
+clk => crc[3].CLK
+clk => crc[4].CLK
+clk => crc[5].CLK
+clk => crc[6].CLK
+clk => crc[7].CLK
+clk => crc[8].CLK
+clk => crc[9].CLK
+clk => crc[10].CLK
+clk => crc[11].CLK
+clk => crc[12].CLK
+clk => crc[13].CLK
+clk => crc[14].CLK
+clk => crc[15].CLK
+clk => data1[0].CLK
+clk => data1[1].CLK
+clk => data1[2].CLK
+clk => data1[3].CLK
+clk => data1[4].CLK
+clk => data1[5].CLK
+clk => data1[6].CLK
+clk => data1[7].CLK
+clk => data0[0].CLK
+clk => data0[1].CLK
+clk => data0[2].CLK
+clk => data0[3].CLK
+clk => data0[4].CLK
+clk => data0[5].CLK
+clk => data0[6].CLK
+clk => data0[7].CLK
+clk => data2[0].CLK
+clk => data2[1].CLK
+clk => data2[2].CLK
+clk => data2[3].CLK
+clk => data2[4].CLK
+clk => data2[5].CLK
+clk => data2[6].CLK
+clk => data2[7].CLK
+clk => sender~reg0.CLK
+clk => ready~reg0.CLK
+clk => headdone~reg0.CLK
+clk => cnt[0].CLK
+clk => cnt[1].CLK
+clk => cnt[2].CLK
+clk => cnt[3].CLK
+clk => cnt[4].CLK
+clk => cnt[5].CLK
+clk => cnt[6].CLK
+clk => cnt[7].CLK
+clk => v2~reg0.CLK
+clk => q[0].CLK
+clk => q[1].CLK
+clk => q[2].CLK
+clk => q[3].CLK
+clk => q[4].CLK
+clk => q[5].CLK
+clk => q[6].CLK
+clk => q[7].CLK
+clk => q[8].CLK
+clk => q[9].CLK
+clk => q[10].CLK
+clk => q[11].CLK
+clk => q[12].CLK
+clk => q[13].CLK
+clk => q[14].CLK
+clk => q[15].CLK
+clk => q[16].CLK
+clk => q[17].CLK
+clk => q[18].CLK
+clk => q[19].CLK
+clk => q[20].CLK
+clk => q[21].CLK
+clk => q[22].CLK
+clk => q[23].CLK
+clk => q[24].CLK
+clk => q[25].CLK
+clk => q[26].CLK
+clk => q[27].CLK
+clk => q[28].CLK
+clk => q[29].CLK
+clk => q[30].CLK
+clk => q[31].CLK
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13
+data[0] => data[0].IN1
+data[1] => data[1].IN1
+data[2] => data[2].IN1
+data[3] => data[3].IN1
+data[4] => data[4].IN1
+data[5] => data[5].IN1
+data[6] => data[6].IN1
+data[7] => data[7].IN1
+data[8] => data[8].IN1
+data[9] => data[9].IN1
+data[10] => data[10].IN1
+data[11] => data[11].IN1
+data[12] => data[12].IN1
+data[13] => data[13].IN1
+data[14] => data[14].IN1
+data[15] => data[15].IN1
+rdclk => rdclk.IN1
+rdreq => rdreq.IN1
+wrclk => wrclk.IN1
+wrreq => wrreq.IN1
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component
+data[0] => dcfifo_mte1:auto_generated.data[0]
+data[1] => dcfifo_mte1:auto_generated.data[1]
+data[2] => dcfifo_mte1:auto_generated.data[2]
+data[3] => dcfifo_mte1:auto_generated.data[3]
+data[4] => dcfifo_mte1:auto_generated.data[4]
+data[5] => dcfifo_mte1:auto_generated.data[5]
+data[6] => dcfifo_mte1:auto_generated.data[6]
+data[7] => dcfifo_mte1:auto_generated.data[7]
+data[8] => dcfifo_mte1:auto_generated.data[8]
+data[9] => dcfifo_mte1:auto_generated.data[9]
+data[10] => dcfifo_mte1:auto_generated.data[10]
+data[11] => dcfifo_mte1:auto_generated.data[11]
+data[12] => dcfifo_mte1:auto_generated.data[12]
+data[13] => dcfifo_mte1:auto_generated.data[13]
+data[14] => dcfifo_mte1:auto_generated.data[14]
+data[15] => dcfifo_mte1:auto_generated.data[15]
+rdclk => dcfifo_mte1:auto_generated.rdclk
+rdreq => dcfifo_mte1:auto_generated.rdreq
+wrclk => dcfifo_mte1:auto_generated.wrclk
+wrreq => dcfifo_mte1:auto_generated.wrreq
+aclr => ~NO_FANOUT~
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated
+data[0] => altsyncram_lru:fifo_ram.data_a[0]
+data[1] => altsyncram_lru:fifo_ram.data_a[1]
+data[2] => altsyncram_lru:fifo_ram.data_a[2]
+data[3] => altsyncram_lru:fifo_ram.data_a[3]
+data[4] => altsyncram_lru:fifo_ram.data_a[4]
+data[5] => altsyncram_lru:fifo_ram.data_a[5]
+data[6] => altsyncram_lru:fifo_ram.data_a[6]
+data[7] => altsyncram_lru:fifo_ram.data_a[7]
+data[8] => altsyncram_lru:fifo_ram.data_a[8]
+data[9] => altsyncram_lru:fifo_ram.data_a[9]
+data[10] => altsyncram_lru:fifo_ram.data_a[10]
+data[11] => altsyncram_lru:fifo_ram.data_a[11]
+data[12] => altsyncram_lru:fifo_ram.data_a[12]
+data[13] => altsyncram_lru:fifo_ram.data_a[13]
+data[14] => altsyncram_lru:fifo_ram.data_a[14]
+data[15] => altsyncram_lru:fifo_ram.data_a[15]
+rdclk => a_graycounter_on6:rdptr_g1p.clock
+rdclk => altsyncram_lru:fifo_ram.clock1
+rdclk => alt_synch_pipe_06d:rs_dgwp.clock
+rdclk => rdptr_g[5].CLK
+rdclk => rdptr_g[4].CLK
+rdclk => rdptr_g[3].CLK
+rdclk => rdptr_g[2].CLK
+rdclk => rdptr_g[1].CLK
+rdclk => rdptr_g[0].CLK
+rdreq => valid_rdreq.IN0
+wrclk => a_graycounter_k5c:wrptr_g1p.clock
+wrclk => altsyncram_lru:fifo_ram.clock0
+wrclk => alt_synch_pipe_16d:ws_dgrp.clock
+wrclk => delayed_wrptr_g[5].CLK
+wrclk => delayed_wrptr_g[4].CLK
+wrclk => delayed_wrptr_g[3].CLK
+wrclk => delayed_wrptr_g[2].CLK
+wrclk => delayed_wrptr_g[1].CLK
+wrclk => delayed_wrptr_g[0].CLK
+wrclk => wrptr_g[5].CLK
+wrclk => wrptr_g[4].CLK
+wrclk => wrptr_g[3].CLK
+wrclk => wrptr_g[2].CLK
+wrclk => wrptr_g[1].CLK
+wrclk => wrptr_g[0].CLK
+wrreq => valid_wrreq.IN0
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|a_graycounter_on6:rdptr_g1p
+clock => counter5a0.CLK
+clock => counter5a1.CLK
+clock => counter5a2.CLK
+clock => counter5a3.CLK
+clock => counter5a4.CLK
+clock => counter5a5.CLK
+clock => parity6.CLK
+clock => sub_parity7a[1].CLK
+clock => sub_parity7a[0].CLK
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => cntr_cout[0].IN0
+cnt_en => parity_cout.IN1
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|a_graycounter_k5c:wrptr_g1p
+clock => counter8a0.CLK
+clock => counter8a1.CLK
+clock => counter8a2.CLK
+clock => counter8a3.CLK
+clock => counter8a4.CLK
+clock => counter8a5.CLK
+clock => parity9.CLK
+clock => sub_parity10a[1].CLK
+clock => sub_parity10a[0].CLK
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => cntr_cout[0].IN0
+cnt_en => parity_cout.IN1
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|altsyncram_lru:fifo_ram
+address_a[0] => ram_block11a0.PORTAADDR
+address_a[0] => ram_block11a1.PORTAADDR
+address_a[0] => ram_block11a2.PORTAADDR
+address_a[0] => ram_block11a3.PORTAADDR
+address_a[0] => ram_block11a4.PORTAADDR
+address_a[0] => ram_block11a5.PORTAADDR
+address_a[0] => ram_block11a6.PORTAADDR
+address_a[0] => ram_block11a7.PORTAADDR
+address_a[0] => ram_block11a8.PORTAADDR
+address_a[0] => ram_block11a9.PORTAADDR
+address_a[0] => ram_block11a10.PORTAADDR
+address_a[0] => ram_block11a11.PORTAADDR
+address_a[0] => ram_block11a12.PORTAADDR
+address_a[0] => ram_block11a13.PORTAADDR
+address_a[0] => ram_block11a14.PORTAADDR
+address_a[0] => ram_block11a15.PORTAADDR
+address_a[1] => ram_block11a0.PORTAADDR1
+address_a[1] => ram_block11a1.PORTAADDR1
+address_a[1] => ram_block11a2.PORTAADDR1
+address_a[1] => ram_block11a3.PORTAADDR1
+address_a[1] => ram_block11a4.PORTAADDR1
+address_a[1] => ram_block11a5.PORTAADDR1
+address_a[1] => ram_block11a6.PORTAADDR1
+address_a[1] => ram_block11a7.PORTAADDR1
+address_a[1] => ram_block11a8.PORTAADDR1
+address_a[1] => ram_block11a9.PORTAADDR1
+address_a[1] => ram_block11a10.PORTAADDR1
+address_a[1] => ram_block11a11.PORTAADDR1
+address_a[1] => ram_block11a12.PORTAADDR1
+address_a[1] => ram_block11a13.PORTAADDR1
+address_a[1] => ram_block11a14.PORTAADDR1
+address_a[1] => ram_block11a15.PORTAADDR1
+address_a[2] => ram_block11a0.PORTAADDR2
+address_a[2] => ram_block11a1.PORTAADDR2
+address_a[2] => ram_block11a2.PORTAADDR2
+address_a[2] => ram_block11a3.PORTAADDR2
+address_a[2] => ram_block11a4.PORTAADDR2
+address_a[2] => ram_block11a5.PORTAADDR2
+address_a[2] => ram_block11a6.PORTAADDR2
+address_a[2] => ram_block11a7.PORTAADDR2
+address_a[2] => ram_block11a8.PORTAADDR2
+address_a[2] => ram_block11a9.PORTAADDR2
+address_a[2] => ram_block11a10.PORTAADDR2
+address_a[2] => ram_block11a11.PORTAADDR2
+address_a[2] => ram_block11a12.PORTAADDR2
+address_a[2] => ram_block11a13.PORTAADDR2
+address_a[2] => ram_block11a14.PORTAADDR2
+address_a[2] => ram_block11a15.PORTAADDR2
+address_a[3] => ram_block11a0.PORTAADDR3
+address_a[3] => ram_block11a1.PORTAADDR3
+address_a[3] => ram_block11a2.PORTAADDR3
+address_a[3] => ram_block11a3.PORTAADDR3
+address_a[3] => ram_block11a4.PORTAADDR3
+address_a[3] => ram_block11a5.PORTAADDR3
+address_a[3] => ram_block11a6.PORTAADDR3
+address_a[3] => ram_block11a7.PORTAADDR3
+address_a[3] => ram_block11a8.PORTAADDR3
+address_a[3] => ram_block11a9.PORTAADDR3
+address_a[3] => ram_block11a10.PORTAADDR3
+address_a[3] => ram_block11a11.PORTAADDR3
+address_a[3] => ram_block11a12.PORTAADDR3
+address_a[3] => ram_block11a13.PORTAADDR3
+address_a[3] => ram_block11a14.PORTAADDR3
+address_a[3] => ram_block11a15.PORTAADDR3
+address_a[4] => ram_block11a0.PORTAADDR4
+address_a[4] => ram_block11a1.PORTAADDR4
+address_a[4] => ram_block11a2.PORTAADDR4
+address_a[4] => ram_block11a3.PORTAADDR4
+address_a[4] => ram_block11a4.PORTAADDR4
+address_a[4] => ram_block11a5.PORTAADDR4
+address_a[4] => ram_block11a6.PORTAADDR4
+address_a[4] => ram_block11a7.PORTAADDR4
+address_a[4] => ram_block11a8.PORTAADDR4
+address_a[4] => ram_block11a9.PORTAADDR4
+address_a[4] => ram_block11a10.PORTAADDR4
+address_a[4] => ram_block11a11.PORTAADDR4
+address_a[4] => ram_block11a12.PORTAADDR4
+address_a[4] => ram_block11a13.PORTAADDR4
+address_a[4] => ram_block11a14.PORTAADDR4
+address_a[4] => ram_block11a15.PORTAADDR4
+address_b[0] => ram_block11a0.PORTBADDR
+address_b[0] => ram_block11a1.PORTBADDR
+address_b[0] => ram_block11a2.PORTBADDR
+address_b[0] => ram_block11a3.PORTBADDR
+address_b[0] => ram_block11a4.PORTBADDR
+address_b[0] => ram_block11a5.PORTBADDR
+address_b[0] => ram_block11a6.PORTBADDR
+address_b[0] => ram_block11a7.PORTBADDR
+address_b[0] => ram_block11a8.PORTBADDR
+address_b[0] => ram_block11a9.PORTBADDR
+address_b[0] => ram_block11a10.PORTBADDR
+address_b[0] => ram_block11a11.PORTBADDR
+address_b[0] => ram_block11a12.PORTBADDR
+address_b[0] => ram_block11a13.PORTBADDR
+address_b[0] => ram_block11a14.PORTBADDR
+address_b[0] => ram_block11a15.PORTBADDR
+address_b[1] => ram_block11a0.PORTBADDR1
+address_b[1] => ram_block11a1.PORTBADDR1
+address_b[1] => ram_block11a2.PORTBADDR1
+address_b[1] => ram_block11a3.PORTBADDR1
+address_b[1] => ram_block11a4.PORTBADDR1
+address_b[1] => ram_block11a5.PORTBADDR1
+address_b[1] => ram_block11a6.PORTBADDR1
+address_b[1] => ram_block11a7.PORTBADDR1
+address_b[1] => ram_block11a8.PORTBADDR1
+address_b[1] => ram_block11a9.PORTBADDR1
+address_b[1] => ram_block11a10.PORTBADDR1
+address_b[1] => ram_block11a11.PORTBADDR1
+address_b[1] => ram_block11a12.PORTBADDR1
+address_b[1] => ram_block11a13.PORTBADDR1
+address_b[1] => ram_block11a14.PORTBADDR1
+address_b[1] => ram_block11a15.PORTBADDR1
+address_b[2] => ram_block11a0.PORTBADDR2
+address_b[2] => ram_block11a1.PORTBADDR2
+address_b[2] => ram_block11a2.PORTBADDR2
+address_b[2] => ram_block11a3.PORTBADDR2
+address_b[2] => ram_block11a4.PORTBADDR2
+address_b[2] => ram_block11a5.PORTBADDR2
+address_b[2] => ram_block11a6.PORTBADDR2
+address_b[2] => ram_block11a7.PORTBADDR2
+address_b[2] => ram_block11a8.PORTBADDR2
+address_b[2] => ram_block11a9.PORTBADDR2
+address_b[2] => ram_block11a10.PORTBADDR2
+address_b[2] => ram_block11a11.PORTBADDR2
+address_b[2] => ram_block11a12.PORTBADDR2
+address_b[2] => ram_block11a13.PORTBADDR2
+address_b[2] => ram_block11a14.PORTBADDR2
+address_b[2] => ram_block11a15.PORTBADDR2
+address_b[3] => ram_block11a0.PORTBADDR3
+address_b[3] => ram_block11a1.PORTBADDR3
+address_b[3] => ram_block11a2.PORTBADDR3
+address_b[3] => ram_block11a3.PORTBADDR3
+address_b[3] => ram_block11a4.PORTBADDR3
+address_b[3] => ram_block11a5.PORTBADDR3
+address_b[3] => ram_block11a6.PORTBADDR3
+address_b[3] => ram_block11a7.PORTBADDR3
+address_b[3] => ram_block11a8.PORTBADDR3
+address_b[3] => ram_block11a9.PORTBADDR3
+address_b[3] => ram_block11a10.PORTBADDR3
+address_b[3] => ram_block11a11.PORTBADDR3
+address_b[3] => ram_block11a12.PORTBADDR3
+address_b[3] => ram_block11a13.PORTBADDR3
+address_b[3] => ram_block11a14.PORTBADDR3
+address_b[3] => ram_block11a15.PORTBADDR3
+address_b[4] => ram_block11a0.PORTBADDR4
+address_b[4] => ram_block11a1.PORTBADDR4
+address_b[4] => ram_block11a2.PORTBADDR4
+address_b[4] => ram_block11a3.PORTBADDR4
+address_b[4] => ram_block11a4.PORTBADDR4
+address_b[4] => ram_block11a5.PORTBADDR4
+address_b[4] => ram_block11a6.PORTBADDR4
+address_b[4] => ram_block11a7.PORTBADDR4
+address_b[4] => ram_block11a8.PORTBADDR4
+address_b[4] => ram_block11a9.PORTBADDR4
+address_b[4] => ram_block11a10.PORTBADDR4
+address_b[4] => ram_block11a11.PORTBADDR4
+address_b[4] => ram_block11a12.PORTBADDR4
+address_b[4] => ram_block11a13.PORTBADDR4
+address_b[4] => ram_block11a14.PORTBADDR4
+address_b[4] => ram_block11a15.PORTBADDR4
+addressstall_b => ram_block11a0.PORTBADDRSTALL
+addressstall_b => ram_block11a1.PORTBADDRSTALL
+addressstall_b => ram_block11a2.PORTBADDRSTALL
+addressstall_b => ram_block11a3.PORTBADDRSTALL
+addressstall_b => ram_block11a4.PORTBADDRSTALL
+addressstall_b => ram_block11a5.PORTBADDRSTALL
+addressstall_b => ram_block11a6.PORTBADDRSTALL
+addressstall_b => ram_block11a7.PORTBADDRSTALL
+addressstall_b => ram_block11a8.PORTBADDRSTALL
+addressstall_b => ram_block11a9.PORTBADDRSTALL
+addressstall_b => ram_block11a10.PORTBADDRSTALL
+addressstall_b => ram_block11a11.PORTBADDRSTALL
+addressstall_b => ram_block11a12.PORTBADDRSTALL
+addressstall_b => ram_block11a13.PORTBADDRSTALL
+addressstall_b => ram_block11a14.PORTBADDRSTALL
+addressstall_b => ram_block11a15.PORTBADDRSTALL
+clock0 => ram_block11a0.CLK0
+clock0 => ram_block11a1.CLK0
+clock0 => ram_block11a2.CLK0
+clock0 => ram_block11a3.CLK0
+clock0 => ram_block11a4.CLK0
+clock0 => ram_block11a5.CLK0
+clock0 => ram_block11a6.CLK0
+clock0 => ram_block11a7.CLK0
+clock0 => ram_block11a8.CLK0
+clock0 => ram_block11a9.CLK0
+clock0 => ram_block11a10.CLK0
+clock0 => ram_block11a11.CLK0
+clock0 => ram_block11a12.CLK0
+clock0 => ram_block11a13.CLK0
+clock0 => ram_block11a14.CLK0
+clock0 => ram_block11a15.CLK0
+clock1 => ram_block11a0.CLK1
+clock1 => ram_block11a1.CLK1
+clock1 => ram_block11a2.CLK1
+clock1 => ram_block11a3.CLK1
+clock1 => ram_block11a4.CLK1
+clock1 => ram_block11a5.CLK1
+clock1 => ram_block11a6.CLK1
+clock1 => ram_block11a7.CLK1
+clock1 => ram_block11a8.CLK1
+clock1 => ram_block11a9.CLK1
+clock1 => ram_block11a10.CLK1
+clock1 => ram_block11a11.CLK1
+clock1 => ram_block11a12.CLK1
+clock1 => ram_block11a13.CLK1
+clock1 => ram_block11a14.CLK1
+clock1 => ram_block11a15.CLK1
+clocken1 => ram_block11a0.ENA1
+clocken1 => ram_block11a1.ENA1
+clocken1 => ram_block11a2.ENA1
+clocken1 => ram_block11a3.ENA1
+clocken1 => ram_block11a4.ENA1
+clocken1 => ram_block11a5.ENA1
+clocken1 => ram_block11a6.ENA1
+clocken1 => ram_block11a7.ENA1
+clocken1 => ram_block11a8.ENA1
+clocken1 => ram_block11a9.ENA1
+clocken1 => ram_block11a10.ENA1
+clocken1 => ram_block11a11.ENA1
+clocken1 => ram_block11a12.ENA1
+clocken1 => ram_block11a13.ENA1
+clocken1 => ram_block11a14.ENA1
+clocken1 => ram_block11a15.ENA1
+data_a[0] => ram_block11a0.PORTADATAIN
+data_a[1] => ram_block11a1.PORTADATAIN
+data_a[2] => ram_block11a2.PORTADATAIN
+data_a[3] => ram_block11a3.PORTADATAIN
+data_a[4] => ram_block11a4.PORTADATAIN
+data_a[5] => ram_block11a5.PORTADATAIN
+data_a[6] => ram_block11a6.PORTADATAIN
+data_a[7] => ram_block11a7.PORTADATAIN
+data_a[8] => ram_block11a8.PORTADATAIN
+data_a[9] => ram_block11a9.PORTADATAIN
+data_a[10] => ram_block11a10.PORTADATAIN
+data_a[11] => ram_block11a11.PORTADATAIN
+data_a[12] => ram_block11a12.PORTADATAIN
+data_a[13] => ram_block11a13.PORTADATAIN
+data_a[14] => ram_block11a14.PORTADATAIN
+data_a[15] => ram_block11a15.PORTADATAIN
+wren_a => ram_block11a0.PORTAWE
+wren_a => ram_block11a1.PORTAWE
+wren_a => ram_block11a2.PORTAWE
+wren_a => ram_block11a3.PORTAWE
+wren_a => ram_block11a4.PORTAWE
+wren_a => ram_block11a5.PORTAWE
+wren_a => ram_block11a6.PORTAWE
+wren_a => ram_block11a7.PORTAWE
+wren_a => ram_block11a8.PORTAWE
+wren_a => ram_block11a9.PORTAWE
+wren_a => ram_block11a10.PORTAWE
+wren_a => ram_block11a11.PORTAWE
+wren_a => ram_block11a12.PORTAWE
+wren_a => ram_block11a13.PORTAWE
+wren_a => ram_block11a14.PORTAWE
+wren_a => ram_block11a15.PORTAWE
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|alt_synch_pipe_06d:rs_dgwp
+clock => dffpipe_vu8:dffpipe12.clock
+d[0] => dffpipe_vu8:dffpipe12.d[0]
+d[1] => dffpipe_vu8:dffpipe12.d[1]
+d[2] => dffpipe_vu8:dffpipe12.d[2]
+d[3] => dffpipe_vu8:dffpipe12.d[3]
+d[4] => dffpipe_vu8:dffpipe12.d[4]
+d[5] => dffpipe_vu8:dffpipe12.d[5]
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|alt_synch_pipe_06d:rs_dgwp|dffpipe_vu8:dffpipe12
+clock => dffe13a[5].CLK
+clock => dffe13a[4].CLK
+clock => dffe13a[3].CLK
+clock => dffe13a[2].CLK
+clock => dffe13a[1].CLK
+clock => dffe13a[0].CLK
+clock => dffe14a[5].CLK
+clock => dffe14a[4].CLK
+clock => dffe14a[3].CLK
+clock => dffe14a[2].CLK
+clock => dffe14a[1].CLK
+clock => dffe14a[0].CLK
+d[0] => dffe13a[0].IN0
+d[1] => dffe13a[1].IN0
+d[2] => dffe13a[2].IN0
+d[3] => dffe13a[3].IN0
+d[4] => dffe13a[4].IN0
+d[5] => dffe13a[5].IN0
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|alt_synch_pipe_16d:ws_dgrp
+clock => dffpipe_0v8:dffpipe15.clock
+d[0] => dffpipe_0v8:dffpipe15.d[0]
+d[1] => dffpipe_0v8:dffpipe15.d[1]
+d[2] => dffpipe_0v8:dffpipe15.d[2]
+d[3] => dffpipe_0v8:dffpipe15.d[3]
+d[4] => dffpipe_0v8:dffpipe15.d[4]
+d[5] => dffpipe_0v8:dffpipe15.d[5]
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|alt_synch_pipe_16d:ws_dgrp|dffpipe_0v8:dffpipe15
+clock => dffe16a[5].CLK
+clock => dffe16a[4].CLK
+clock => dffe16a[3].CLK
+clock => dffe16a[2].CLK
+clock => dffe16a[1].CLK
+clock => dffe16a[0].CLK
+clock => dffe17a[5].CLK
+clock => dffe17a[4].CLK
+clock => dffe17a[3].CLK
+clock => dffe17a[2].CLK
+clock => dffe17a[1].CLK
+clock => dffe17a[0].CLK
+d[0] => dffe16a[0].IN0
+d[1] => dffe16a[1].IN0
+d[2] => dffe16a[2].IN0
+d[3] => dffe16a[3].IN0
+d[4] => dffe16a[4].IN0
+d[5] => dffe16a[5].IN0
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|cmpr_c66:rdempty_eq_comp
+dataa[0] => data_wire[0].IN0
+dataa[1] => data_wire[0].IN0
+dataa[2] => data_wire[1].IN0
+dataa[3] => data_wire[1].IN0
+dataa[4] => data_wire[2].IN0
+dataa[5] => data_wire[2].IN0
+datab[0] => data_wire[0].IN1
+datab[1] => data_wire[0].IN1
+datab[2] => data_wire[1].IN1
+datab[3] => data_wire[1].IN1
+datab[4] => data_wire[2].IN1
+datab[5] => data_wire[2].IN1
+
+
+|hw|rxmodule:inst9|fifo2:b2v_inst13|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|cmpr_c66:wrfull_eq_comp
+dataa[0] => data_wire[0].IN0
+dataa[1] => data_wire[0].IN0
+dataa[2] => data_wire[1].IN0
+dataa[3] => data_wire[1].IN0
+dataa[4] => data_wire[2].IN0
+dataa[5] => data_wire[2].IN0
+datab[0] => data_wire[0].IN1
+datab[1] => data_wire[0].IN1
+datab[2] => data_wire[1].IN1
+datab[3] => data_wire[1].IN1
+datab[4] => data_wire[2].IN1
+datab[5] => data_wire[2].IN1
+
+
+|hw|rxmodule:inst9|piso:b2v_inst14
+data[0] => data0.DATAB
+data[1] => data0.DATAB
+data[2] => data0.DATAB
+data[3] => data0.DATAB
+data[4] => data0.DATAB
+data[5] => data0.DATAB
+data[6] => data0.DATAB
+data[7] => data0.DATAB
+data[8] => data1.DATAB
+data[9] => data1.DATAB
+data[10] => data1.DATAB
+data[11] => data1.DATAB
+data[12] => data1.DATAB
+data[13] => data1.DATAB
+data[14] => data1.DATAB
+data[15] => data1.DATAB
+valid => ~NO_FANOUT~
+status => data0.OUTPUTSELECT
+status => data0.OUTPUTSELECT
+status => data0.OUTPUTSELECT
+status => data0.OUTPUTSELECT
+status => data0.OUTPUTSELECT
+status => data0.OUTPUTSELECT
+status => data0.OUTPUTSELECT
+status => data1.OUTPUTSELECT
+status => data1.OUTPUTSELECT
+status => data1.OUTPUTSELECT
+status => data1.OUTPUTSELECT
+status => data1.OUTPUTSELECT
+status => data1.OUTPUTSELECT
+status => data1.OUTPUTSELECT
+status => fsr.OUTPUTSELECT
+status => fsr.OUTPUTSELECT
+status => dr[1]~en.DATAIN
+status => dr[0]~en.DATAIN
+clk2m => cnt[0].CLK
+clk2m => cnt[1].CLK
+clk2m => cnt[2].CLK
+clk2m => cnt[3].CLK
+clk2m => cnt[4].CLK
+clk2m => cnt[5].CLK
+clk2m => cnt[6].CLK
+clk2m => cnt[7].CLK
+clk2m => dr[0]~reg0.CLK
+clk2m => dr[0]~en.CLK
+clk2m => dr[1]~reg0.CLK
+clk2m => dr[1]~en.CLK
+clk2m => fsr[0]~reg0.CLK
+clk2m => fsr[1]~reg0.CLK
+clk2m => data1[0].CLK
+clk2m => data1[1].CLK
+clk2m => data1[2].CLK
+clk2m => data1[3].CLK
+clk2m => data1[4].CLK
+clk2m => data1[5].CLK
+clk2m => data1[6].CLK
+clk2m => data1[7].CLK
+clk2m => data0[0].CLK
+clk2m => data0[1].CLK
+clk2m => data0[2].CLK
+clk2m => data0[3].CLK
+clk2m => data0[4].CLK
+clk2m => data0[5].CLK
+clk2m => data0[6].CLK
+clk2m => data0[7].CLK
+clk2m => rdreq~reg0.CLK
+
+
+|hw|rxmodule:inst9|recv_4heads:b2v_inst18
+s => v1.OUTPUTSELECT
+rx => sender.DATAB
+rx => temp_con_out.DATAB
+rx => tempdata1.DATAB
+rx => tempdata0.DATAB
+rx => tempshk2.DATAB
+rx => tempshk2.DATAB
+rx => tempshk1.DATAB
+rx => tempshk1.DATAB
+rx => q[0].DATAIN
+clk => io~reg0.CLK
+clk => data1[0]~reg0.CLK
+clk => data1[1]~reg0.CLK
+clk => data1[2]~reg0.CLK
+clk => data1[3]~reg0.CLK
+clk => data1[4]~reg0.CLK
+clk => data1[5]~reg0.CLK
+clk => data1[6]~reg0.CLK
+clk => data1[7]~reg0.CLK
+clk => data0[0]~reg0.CLK
+clk => data0[1]~reg0.CLK
+clk => data0[2]~reg0.CLK
+clk => data0[3]~reg0.CLK
+clk => data0[4]~reg0.CLK
+clk => data0[5]~reg0.CLK
+clk => data0[6]~reg0.CLK
+clk => data0[7]~reg0.CLK
+clk => shk2[0]~reg0.CLK
+clk => shk2[1]~reg0.CLK
+clk => shk1[0]~reg0.CLK
+clk => shk1[1]~reg0.CLK
+clk => temp_con_out.CLK
+clk => tempdata1[0].CLK
+clk => tempdata1[1].CLK
+clk => tempdata1[2].CLK
+clk => tempdata1[3].CLK
+clk => tempdata1[4].CLK
+clk => tempdata1[5].CLK
+clk => tempdata1[6].CLK
+clk => tempdata1[7].CLK
+clk => tempdata0[0].CLK
+clk => tempdata0[1].CLK
+clk => tempdata0[2].CLK
+clk => tempdata0[3].CLK
+clk => tempdata0[4].CLK
+clk => tempdata0[5].CLK
+clk => tempdata0[6].CLK
+clk => tempdata0[7].CLK
+clk => tempshk2[0].CLK
+clk => tempshk2[1].CLK
+clk => tempshk1[0].CLK
+clk => tempshk1[1].CLK
+clk => ready~reg0.CLK
+clk => sender~reg0.CLK
+clk => headdone~reg0.CLK
+clk => cnt[0].CLK
+clk => cnt[1].CLK
+clk => cnt[2].CLK
+clk => cnt[3].CLK
+clk => cnt[4].CLK
+clk => cnt[5].CLK
+clk => cnt[6].CLK
+clk => cnt[7].CLK
+clk => v1~reg0.CLK
+clk => q[0].CLK
+clk => q[1].CLK
+clk => q[2].CLK
+clk => q[3].CLK
+clk => q[4].CLK
+clk => q[5].CLK
+clk => q[6].CLK
+clk => q[7].CLK
+clk => q[8].CLK
+clk => q[9].CLK
+clk => q[10].CLK
+clk => q[11].CLK
+clk => q[12].CLK
+clk => q[13].CLK
+clk => q[14].CLK
+clk => q[15].CLK
+clk => q[16].CLK
+clk => q[17].CLK
+clk => q[18].CLK
+clk => q[19].CLK
+clk => q[20].CLK
+clk => q[21].CLK
+clk => q[22].CLK
+clk => q[23].CLK
+clk => q[24].CLK
+clk => q[25].CLK
+clk => q[26].CLK
+clk => q[27].CLK
+clk => q[28].CLK
+clk => q[29].CLK
+clk => q[30].CLK
+clk => q[31].CLK
+
+
+|hw|rxmodule:inst9|bpiso:b2v_inst2
+clk => piso1:inst.lclk
+clk => piso1:inst1.lclk
+rdy => piso1:inst.rdy
+rdy => piso1:inst1.rdy
+data1[0] => piso1:inst.datain[0]
+data1[1] => piso1:inst.datain[1]
+data1[2] => piso1:inst.datain[2]
+data1[3] => piso1:inst.datain[3]
+data1[4] => piso1:inst.datain[4]
+data1[5] => piso1:inst.datain[5]
+data1[6] => piso1:inst.datain[6]
+data1[7] => piso1:inst.datain[7]
+data2[0] => piso1:inst1.datain[0]
+data2[1] => piso1:inst1.datain[1]
+data2[2] => piso1:inst1.datain[2]
+data2[3] => piso1:inst1.datain[3]
+data2[4] => piso1:inst1.datain[4]
+data2[5] => piso1:inst1.datain[5]
+data2[6] => piso1:inst1.datain[6]
+data2[7] => piso1:inst1.datain[7]
+fiber_status => inst9.IN1
+fiber_status => inst10.IN1
+
+
+|hw|rxmodule:inst9|bpiso:b2v_inst2|piso1:inst
+datain[0] => q[0].DATAIN
+datain[1] => q.DATAB
+datain[2] => q.DATAB
+datain[3] => q.DATAB
+datain[4] => q.DATAB
+datain[5] => q.DATAB
+datain[6] => q.DATAB
+datain[7] => q.DATAB
+lclk => count[0].CLK
+lclk => count[1].CLK
+lclk => count[2].CLK
+lclk => count[3].CLK
+lclk => count[4].CLK
+lclk => count[5].CLK
+lclk => count[6].CLK
+lclk => count[7].CLK
+lclk => dr~reg0.CLK
+lclk => q[0].CLK
+lclk => q[1].CLK
+lclk => q[2].CLK
+lclk => q[3].CLK
+lclk => q[4].CLK
+lclk => q[5].CLK
+lclk => q[6].CLK
+lclk => q[7].CLK
+lclk => fsr~reg0.CLK
+rdy => ~NO_FANOUT~
+
+
+|hw|rxmodule:inst9|bpiso:b2v_inst2|piso1:inst1
+datain[0] => q[0].DATAIN
+datain[1] => q.DATAB
+datain[2] => q.DATAB
+datain[3] => q.DATAB
+datain[4] => q.DATAB
+datain[5] => q.DATAB
+datain[6] => q.DATAB
+datain[7] => q.DATAB
+lclk => count[0].CLK
+lclk => count[1].CLK
+lclk => count[2].CLK
+lclk => count[3].CLK
+lclk => count[4].CLK
+lclk => count[5].CLK
+lclk => count[6].CLK
+lclk => count[7].CLK
+lclk => dr~reg0.CLK
+lclk => q[0].CLK
+lclk => q[1].CLK
+lclk => q[2].CLK
+lclk => q[3].CLK
+lclk => q[4].CLK
+lclk => q[5].CLK
+lclk => q[6].CLK
+lclk => q[7].CLK
+lclk => fsr~reg0.CLK
+rdy => ~NO_FANOUT~
+
+
+|hw|rxmodule:inst9|relay:b2v_inst20
+ioin => ioout.IN0
+conn => ioout.IN1
+clk => ioout~reg0.CLK
+
+
+|hw|rxmodule:inst9|div128:b2v_inst21
+clk_in => div128~reg0.CLK
+clk_in => cnt[0].CLK
+clk_in => cnt[1].CLK
+clk_in => cnt[2].CLK
+clk_in => cnt[3].CLK
+clk_in => cnt[4].CLK
+clk_in => cnt[5].CLK
+clk_in => cnt[6].CLK
+clk_in => cnt[7].CLK
+
+
+|hw|rxmodule:inst9|bitsync:b2v_inst6
+code_in => code_in.IN1
+clk_high => clk_high.IN2
+
+
+|hw|rxmodule:inst9|bitsync:b2v_inst6|weifen:b2v_inst
+INSIGNAL => SYNTHESIZED_WIRE_0.IN1
+INSIGNAL => SYNTHESIZED_WIRE_5.IN1
+INSIGNAL => DFF_inst.DATAIN
+CLK => D.IN1
+CLK => E.IN0
+CLK_HIGH => DFF_inst2.CLK
+CLK_HIGH => DFF_inst1.CLK
+CLK_HIGH => DFF_inst.CLK
+CONTROL_Q => E.IN1
+
+
+|hw|rxmodule:inst9|bitsync:b2v_inst6|kongzhi:b2v_inst1
+D => DFF_inst.DATAIN
+E => DFF_inst2.DATAIN
+G => DFF_inst2.CLK
+G => b2v_inst7.DATAIN
+H => DFF_inst.CLK
+H => b2v_inst6.DATAIN
+
+
+|hw|rxmodule:inst9|bitsync:b2v_inst6|shizhongyuan:b2v_inst2
+CLK_HIGH => CLK_HIGH.IN1
+
+
+|hw|rxmodule:inst9|bitsync:b2v_inst6|shizhongyuan:b2v_inst2|d:b2v_inst
+d => q~reg0.DATAIN
+d => qn~reg0.DATAIN
+cp => qn~reg0.CLK
+cp => q~reg0.CLK
+
+
+|hw|rxmodule:inst9|bitsync:b2v_inst6|div32:b2v_inst3
+clk_in => div64~reg0.CLK
+clk_in => div32~reg0.CLK
+clk_in => cnt[0].CLK
+clk_in => cnt[1].CLK
+clk_in => cnt[2].CLK
+clk_in => cnt[3].CLK
+clk_in => cnt[4].CLK
+clk_in => cnt[5].CLK
+
+
+|hw|clk:inst
+iclk => iclk.IN1
+
+
+|hw|clk:inst|PLL:b2v_inst1
+inclk0 => sub_wire6[0].IN1
+
+
+|hw|clk:inst|PLL:b2v_inst1|altpll:altpll_component
+inclk[0] => PLL_altpll:auto_generated.inclk[0]
+inclk[1] => PLL_altpll:auto_generated.inclk[1]
+fbin => ~NO_FANOUT~
+pllena => ~NO_FANOUT~
+clkswitch => ~NO_FANOUT~
+areset => ~NO_FANOUT~
+pfdena => ~NO_FANOUT~
+clkena[0] => ~NO_FANOUT~
+clkena[1] => ~NO_FANOUT~
+clkena[2] => ~NO_FANOUT~
+clkena[3] => ~NO_FANOUT~
+clkena[4] => ~NO_FANOUT~
+clkena[5] => ~NO_FANOUT~
+extclkena[0] => ~NO_FANOUT~
+extclkena[1] => ~NO_FANOUT~
+extclkena[2] => ~NO_FANOUT~
+extclkena[3] => ~NO_FANOUT~
+scanclk => ~NO_FANOUT~
+scanclkena => ~NO_FANOUT~
+scanaclr => ~NO_FANOUT~
+scanread => ~NO_FANOUT~
+scanwrite => ~NO_FANOUT~
+scandata => ~NO_FANOUT~
+phasecounterselect[0] => ~NO_FANOUT~
+phasecounterselect[1] => ~NO_FANOUT~
+phasecounterselect[2] => ~NO_FANOUT~
+phasecounterselect[3] => ~NO_FANOUT~
+phaseupdown => ~NO_FANOUT~
+phasestep => ~NO_FANOUT~
+configupdate => ~NO_FANOUT~
+fbmimicbidir <> <GND>
+
+
+|hw|clk:inst|PLL:b2v_inst1|altpll:altpll_component|PLL_altpll:auto_generated
+inclk[0] => pll1.CLK
+inclk[1] => pll1.CLK1
+
+
+|hw|div256:inst3
+clk => out~reg0.CLK
+clk => pck_cyc[0].CLK
+clk => pck_cyc[1].CLK
+clk => pck_cyc[2].CLK
+clk => pck_cyc[3].CLK
+clk => pck_cyc[4].CLK
+clk => pck_cyc[5].CLK
+clk => pck_cyc[6].CLK
+clk => pck_cyc[7].CLK
+
+
+|hw|clkmux:inst10
+v1 => v1.IN1
+v2 => v2.IN1
+clk2m => SYNTHESIZED_WIRE_1.DATAIN
+clk_rv => SYNTHESIZED_WIRE_0.DATAIN
+
+
+|hw|clkmux:inst10|select:b2v_inst10
+v1 => out.OUTPUTSELECT
+v2 => ~NO_FANOUT~
+clk0 => out.DATAB
+clk1 => out.DATAA
+
+
+|hw|checkcutoff:inst19
+b_type => checklinecutoff:inst19.btype
+b_type => checklinecutoff:inst27.btype
+clk8k => checklinecutoff:inst19.clk8k
+clk8k => checklinecutoff:inst27.clk8k
+rx_ch1_shk[0] => checklinecutoff:inst19.rx_shk_ch[0]
+rx_ch1_shk[1] => checklinecutoff:inst19.rx_shk_ch[1]
+shk_ch1[0] => checklinecutoff:inst19.shk_ch[0]
+shk_ch1[1] => checklinecutoff:inst19.shk_ch[1]
+rx_ch2_shk[0] => checklinecutoff:inst27.rx_shk_ch[0]
+rx_ch2_shk[1] => checklinecutoff:inst27.rx_shk_ch[1]
+shk_ch2[0] => checklinecutoff:inst27.shk_ch[0]
+shk_ch2[1] => checklinecutoff:inst27.shk_ch[1]
+
+
+|hw|checkcutoff:inst19|checklinecutoff:inst19
+shk_ch[0] => Equal0.IN1
+shk_ch[0] => Equal1.IN1
+shk_ch[1] => Equal0.IN0
+shk_ch[1] => Equal1.IN0
+rx_shk_ch[0] => always0.IN1
+rx_shk_ch[0] => positive.DATAB
+rx_shk_ch[1] => always0.IN1
+rx_shk_ch[1] => negative.DATAB
+btype => working.OUTPUTSELECT
+btype => enable.OUTPUTSELECT
+btype => cutoff_fsm.OUTPUTSELECT
+btype => cutoff_fsm.OUTPUTSELECT
+btype => cutoff_fsm.OUTPUTSELECT
+btype => cutoff_fsm.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => positive.ENA
+btype => negative.ENA
+clk8k => cnt[0].CLK
+clk8k => cnt[1].CLK
+clk8k => cnt[2].CLK
+clk8k => cnt[3].CLK
+clk8k => cnt[4].CLK
+clk8k => cnt[5].CLK
+clk8k => cnt[6].CLK
+clk8k => cnt[7].CLK
+clk8k => cnt[8].CLK
+clk8k => cnt[9].CLK
+clk8k => cnt[10].CLK
+clk8k => cnt[11].CLK
+clk8k => cnt[12].CLK
+clk8k => cnt[13].CLK
+clk8k => positive.CLK
+clk8k => negative.CLK
+clk8k => enable~reg0.CLK
+clk8k => working.CLK
+clk8k => cutoff_fsm~5.DATAIN
+
+
+|hw|checkcutoff:inst19|checklinecutoff:inst27
+shk_ch[0] => Equal0.IN1
+shk_ch[0] => Equal1.IN1
+shk_ch[1] => Equal0.IN0
+shk_ch[1] => Equal1.IN0
+rx_shk_ch[0] => always0.IN1
+rx_shk_ch[0] => positive.DATAB
+rx_shk_ch[1] => always0.IN1
+rx_shk_ch[1] => negative.DATAB
+btype => working.OUTPUTSELECT
+btype => enable.OUTPUTSELECT
+btype => cutoff_fsm.OUTPUTSELECT
+btype => cutoff_fsm.OUTPUTSELECT
+btype => cutoff_fsm.OUTPUTSELECT
+btype => cutoff_fsm.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => cnt.OUTPUTSELECT
+btype => positive.ENA
+btype => negative.ENA
+clk8k => cnt[0].CLK
+clk8k => cnt[1].CLK
+clk8k => cnt[2].CLK
+clk8k => cnt[3].CLK
+clk8k => cnt[4].CLK
+clk8k => cnt[5].CLK
+clk8k => cnt[6].CLK
+clk8k => cnt[7].CLK
+clk8k => cnt[8].CLK
+clk8k => cnt[9].CLK
+clk8k => cnt[10].CLK
+clk8k => cnt[11].CLK
+clk8k => cnt[12].CLK
+clk8k => cnt[13].CLK
+clk8k => positive.CLK
+clk8k => negative.CLK
+clk8k => enable~reg0.CLK
+clk8k => working.CLK
+clk8k => cutoff_fsm~5.DATAIN
+
+
+|hw|txmodule:inst4
+clk10m => clk10m.IN2
+clk2m => clk2m.IN2
+dx1 => dx1.IN2
+dx2 => dx2.IN2
+shk_ch1[0] => shk_ch1[0].IN2
+shk_ch1[1] => shk_ch1[1].IN2
+shk_ch2[0] => shk_ch2[0].IN2
+shk_ch2[1] => shk_ch2[1].IN2
+v1 => v1.IN1
+v2 => v2.IN1
+io => io.IN2
+b => b.IN2
+
+
+|hw|txmodule:inst4|txsel:b2v_inst
+v1 => always0.IN0
+v2 => always0.IN1
+tx_new => tx.DATAA
+fsx_new[0] => fsx.DATAA
+fsx_new[1] => fsx.DATAA
+tx_old => tx.DATAB
+fsx_old[0] => fsx.DATAB
+fsx_old[1] => fsx.DATAB
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10
+dx0 => dx0.IN1
+dx1 => dx1.IN1
+clk2m => clk2m.IN2
+clk10m => clk10m.IN1
+rdreq => rdreq.IN1
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|sipo:b2v_inst2
+din0 => data.DATAB
+din1 => data.DATAB
+clk2m => wrreq~reg0.CLK
+clk2m => data[0]~reg0.CLK
+clk2m => data[1]~reg0.CLK
+clk2m => data[2]~reg0.CLK
+clk2m => data[3]~reg0.CLK
+clk2m => data[4]~reg0.CLK
+clk2m => data[5]~reg0.CLK
+clk2m => data[6]~reg0.CLK
+clk2m => data[7]~reg0.CLK
+clk2m => data[8]~reg0.CLK
+clk2m => data[9]~reg0.CLK
+clk2m => data[10]~reg0.CLK
+clk2m => data[11]~reg0.CLK
+clk2m => data[12]~reg0.CLK
+clk2m => data[13]~reg0.CLK
+clk2m => data[14]~reg0.CLK
+clk2m => data[15]~reg0.CLK
+clk2m => fsx[0]~reg0.CLK
+clk2m => fsx[1]~reg0.CLK
+clk2m => count[0].CLK
+clk2m => count[1].CLK
+clk2m => count[2].CLK
+clk2m => count[3].CLK
+clk2m => count[4].CLK
+clk2m => count[5].CLK
+clk2m => count[6].CLK
+clk2m => count[7].CLK
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3
+data[0] => data[0].IN1
+data[1] => data[1].IN1
+data[2] => data[2].IN1
+data[3] => data[3].IN1
+data[4] => data[4].IN1
+data[5] => data[5].IN1
+data[6] => data[6].IN1
+data[7] => data[7].IN1
+data[8] => data[8].IN1
+data[9] => data[9].IN1
+data[10] => data[10].IN1
+data[11] => data[11].IN1
+data[12] => data[12].IN1
+data[13] => data[13].IN1
+data[14] => data[14].IN1
+data[15] => data[15].IN1
+rdclk => rdclk.IN1
+rdreq => rdreq.IN1
+wrclk => wrclk.IN1
+wrreq => wrreq.IN1
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component
+data[0] => dcfifo_mte1:auto_generated.data[0]
+data[1] => dcfifo_mte1:auto_generated.data[1]
+data[2] => dcfifo_mte1:auto_generated.data[2]
+data[3] => dcfifo_mte1:auto_generated.data[3]
+data[4] => dcfifo_mte1:auto_generated.data[4]
+data[5] => dcfifo_mte1:auto_generated.data[5]
+data[6] => dcfifo_mte1:auto_generated.data[6]
+data[7] => dcfifo_mte1:auto_generated.data[7]
+data[8] => dcfifo_mte1:auto_generated.data[8]
+data[9] => dcfifo_mte1:auto_generated.data[9]
+data[10] => dcfifo_mte1:auto_generated.data[10]
+data[11] => dcfifo_mte1:auto_generated.data[11]
+data[12] => dcfifo_mte1:auto_generated.data[12]
+data[13] => dcfifo_mte1:auto_generated.data[13]
+data[14] => dcfifo_mte1:auto_generated.data[14]
+data[15] => dcfifo_mte1:auto_generated.data[15]
+rdclk => dcfifo_mte1:auto_generated.rdclk
+rdreq => dcfifo_mte1:auto_generated.rdreq
+wrclk => dcfifo_mte1:auto_generated.wrclk
+wrreq => dcfifo_mte1:auto_generated.wrreq
+aclr => ~NO_FANOUT~
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated
+data[0] => altsyncram_lru:fifo_ram.data_a[0]
+data[1] => altsyncram_lru:fifo_ram.data_a[1]
+data[2] => altsyncram_lru:fifo_ram.data_a[2]
+data[3] => altsyncram_lru:fifo_ram.data_a[3]
+data[4] => altsyncram_lru:fifo_ram.data_a[4]
+data[5] => altsyncram_lru:fifo_ram.data_a[5]
+data[6] => altsyncram_lru:fifo_ram.data_a[6]
+data[7] => altsyncram_lru:fifo_ram.data_a[7]
+data[8] => altsyncram_lru:fifo_ram.data_a[8]
+data[9] => altsyncram_lru:fifo_ram.data_a[9]
+data[10] => altsyncram_lru:fifo_ram.data_a[10]
+data[11] => altsyncram_lru:fifo_ram.data_a[11]
+data[12] => altsyncram_lru:fifo_ram.data_a[12]
+data[13] => altsyncram_lru:fifo_ram.data_a[13]
+data[14] => altsyncram_lru:fifo_ram.data_a[14]
+data[15] => altsyncram_lru:fifo_ram.data_a[15]
+rdclk => a_graycounter_on6:rdptr_g1p.clock
+rdclk => altsyncram_lru:fifo_ram.clock1
+rdclk => alt_synch_pipe_06d:rs_dgwp.clock
+rdclk => rdptr_g[5].CLK
+rdclk => rdptr_g[4].CLK
+rdclk => rdptr_g[3].CLK
+rdclk => rdptr_g[2].CLK
+rdclk => rdptr_g[1].CLK
+rdclk => rdptr_g[0].CLK
+rdreq => valid_rdreq.IN0
+wrclk => a_graycounter_k5c:wrptr_g1p.clock
+wrclk => altsyncram_lru:fifo_ram.clock0
+wrclk => alt_synch_pipe_16d:ws_dgrp.clock
+wrclk => delayed_wrptr_g[5].CLK
+wrclk => delayed_wrptr_g[4].CLK
+wrclk => delayed_wrptr_g[3].CLK
+wrclk => delayed_wrptr_g[2].CLK
+wrclk => delayed_wrptr_g[1].CLK
+wrclk => delayed_wrptr_g[0].CLK
+wrclk => wrptr_g[5].CLK
+wrclk => wrptr_g[4].CLK
+wrclk => wrptr_g[3].CLK
+wrclk => wrptr_g[2].CLK
+wrclk => wrptr_g[1].CLK
+wrclk => wrptr_g[0].CLK
+wrreq => valid_wrreq.IN0
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|a_graycounter_on6:rdptr_g1p
+clock => counter5a0.CLK
+clock => counter5a1.CLK
+clock => counter5a2.CLK
+clock => counter5a3.CLK
+clock => counter5a4.CLK
+clock => counter5a5.CLK
+clock => parity6.CLK
+clock => sub_parity7a[1].CLK
+clock => sub_parity7a[0].CLK
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => cntr_cout[0].IN0
+cnt_en => parity_cout.IN1
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|a_graycounter_k5c:wrptr_g1p
+clock => counter8a0.CLK
+clock => counter8a1.CLK
+clock => counter8a2.CLK
+clock => counter8a3.CLK
+clock => counter8a4.CLK
+clock => counter8a5.CLK
+clock => parity9.CLK
+clock => sub_parity10a[1].CLK
+clock => sub_parity10a[0].CLK
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => _.IN0
+cnt_en => cntr_cout[0].IN0
+cnt_en => parity_cout.IN1
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|altsyncram_lru:fifo_ram
+address_a[0] => ram_block11a0.PORTAADDR
+address_a[0] => ram_block11a1.PORTAADDR
+address_a[0] => ram_block11a2.PORTAADDR
+address_a[0] => ram_block11a3.PORTAADDR
+address_a[0] => ram_block11a4.PORTAADDR
+address_a[0] => ram_block11a5.PORTAADDR
+address_a[0] => ram_block11a6.PORTAADDR
+address_a[0] => ram_block11a7.PORTAADDR
+address_a[0] => ram_block11a8.PORTAADDR
+address_a[0] => ram_block11a9.PORTAADDR
+address_a[0] => ram_block11a10.PORTAADDR
+address_a[0] => ram_block11a11.PORTAADDR
+address_a[0] => ram_block11a12.PORTAADDR
+address_a[0] => ram_block11a13.PORTAADDR
+address_a[0] => ram_block11a14.PORTAADDR
+address_a[0] => ram_block11a15.PORTAADDR
+address_a[1] => ram_block11a0.PORTAADDR1
+address_a[1] => ram_block11a1.PORTAADDR1
+address_a[1] => ram_block11a2.PORTAADDR1
+address_a[1] => ram_block11a3.PORTAADDR1
+address_a[1] => ram_block11a4.PORTAADDR1
+address_a[1] => ram_block11a5.PORTAADDR1
+address_a[1] => ram_block11a6.PORTAADDR1
+address_a[1] => ram_block11a7.PORTAADDR1
+address_a[1] => ram_block11a8.PORTAADDR1
+address_a[1] => ram_block11a9.PORTAADDR1
+address_a[1] => ram_block11a10.PORTAADDR1
+address_a[1] => ram_block11a11.PORTAADDR1
+address_a[1] => ram_block11a12.PORTAADDR1
+address_a[1] => ram_block11a13.PORTAADDR1
+address_a[1] => ram_block11a14.PORTAADDR1
+address_a[1] => ram_block11a15.PORTAADDR1
+address_a[2] => ram_block11a0.PORTAADDR2
+address_a[2] => ram_block11a1.PORTAADDR2
+address_a[2] => ram_block11a2.PORTAADDR2
+address_a[2] => ram_block11a3.PORTAADDR2
+address_a[2] => ram_block11a4.PORTAADDR2
+address_a[2] => ram_block11a5.PORTAADDR2
+address_a[2] => ram_block11a6.PORTAADDR2
+address_a[2] => ram_block11a7.PORTAADDR2
+address_a[2] => ram_block11a8.PORTAADDR2
+address_a[2] => ram_block11a9.PORTAADDR2
+address_a[2] => ram_block11a10.PORTAADDR2
+address_a[2] => ram_block11a11.PORTAADDR2
+address_a[2] => ram_block11a12.PORTAADDR2
+address_a[2] => ram_block11a13.PORTAADDR2
+address_a[2] => ram_block11a14.PORTAADDR2
+address_a[2] => ram_block11a15.PORTAADDR2
+address_a[3] => ram_block11a0.PORTAADDR3
+address_a[3] => ram_block11a1.PORTAADDR3
+address_a[3] => ram_block11a2.PORTAADDR3
+address_a[3] => ram_block11a3.PORTAADDR3
+address_a[3] => ram_block11a4.PORTAADDR3
+address_a[3] => ram_block11a5.PORTAADDR3
+address_a[3] => ram_block11a6.PORTAADDR3
+address_a[3] => ram_block11a7.PORTAADDR3
+address_a[3] => ram_block11a8.PORTAADDR3
+address_a[3] => ram_block11a9.PORTAADDR3
+address_a[3] => ram_block11a10.PORTAADDR3
+address_a[3] => ram_block11a11.PORTAADDR3
+address_a[3] => ram_block11a12.PORTAADDR3
+address_a[3] => ram_block11a13.PORTAADDR3
+address_a[3] => ram_block11a14.PORTAADDR3
+address_a[3] => ram_block11a15.PORTAADDR3
+address_a[4] => ram_block11a0.PORTAADDR4
+address_a[4] => ram_block11a1.PORTAADDR4
+address_a[4] => ram_block11a2.PORTAADDR4
+address_a[4] => ram_block11a3.PORTAADDR4
+address_a[4] => ram_block11a4.PORTAADDR4
+address_a[4] => ram_block11a5.PORTAADDR4
+address_a[4] => ram_block11a6.PORTAADDR4
+address_a[4] => ram_block11a7.PORTAADDR4
+address_a[4] => ram_block11a8.PORTAADDR4
+address_a[4] => ram_block11a9.PORTAADDR4
+address_a[4] => ram_block11a10.PORTAADDR4
+address_a[4] => ram_block11a11.PORTAADDR4
+address_a[4] => ram_block11a12.PORTAADDR4
+address_a[4] => ram_block11a13.PORTAADDR4
+address_a[4] => ram_block11a14.PORTAADDR4
+address_a[4] => ram_block11a15.PORTAADDR4
+address_b[0] => ram_block11a0.PORTBADDR
+address_b[0] => ram_block11a1.PORTBADDR
+address_b[0] => ram_block11a2.PORTBADDR
+address_b[0] => ram_block11a3.PORTBADDR
+address_b[0] => ram_block11a4.PORTBADDR
+address_b[0] => ram_block11a5.PORTBADDR
+address_b[0] => ram_block11a6.PORTBADDR
+address_b[0] => ram_block11a7.PORTBADDR
+address_b[0] => ram_block11a8.PORTBADDR
+address_b[0] => ram_block11a9.PORTBADDR
+address_b[0] => ram_block11a10.PORTBADDR
+address_b[0] => ram_block11a11.PORTBADDR
+address_b[0] => ram_block11a12.PORTBADDR
+address_b[0] => ram_block11a13.PORTBADDR
+address_b[0] => ram_block11a14.PORTBADDR
+address_b[0] => ram_block11a15.PORTBADDR
+address_b[1] => ram_block11a0.PORTBADDR1
+address_b[1] => ram_block11a1.PORTBADDR1
+address_b[1] => ram_block11a2.PORTBADDR1
+address_b[1] => ram_block11a3.PORTBADDR1
+address_b[1] => ram_block11a4.PORTBADDR1
+address_b[1] => ram_block11a5.PORTBADDR1
+address_b[1] => ram_block11a6.PORTBADDR1
+address_b[1] => ram_block11a7.PORTBADDR1
+address_b[1] => ram_block11a8.PORTBADDR1
+address_b[1] => ram_block11a9.PORTBADDR1
+address_b[1] => ram_block11a10.PORTBADDR1
+address_b[1] => ram_block11a11.PORTBADDR1
+address_b[1] => ram_block11a12.PORTBADDR1
+address_b[1] => ram_block11a13.PORTBADDR1
+address_b[1] => ram_block11a14.PORTBADDR1
+address_b[1] => ram_block11a15.PORTBADDR1
+address_b[2] => ram_block11a0.PORTBADDR2
+address_b[2] => ram_block11a1.PORTBADDR2
+address_b[2] => ram_block11a2.PORTBADDR2
+address_b[2] => ram_block11a3.PORTBADDR2
+address_b[2] => ram_block11a4.PORTBADDR2
+address_b[2] => ram_block11a5.PORTBADDR2
+address_b[2] => ram_block11a6.PORTBADDR2
+address_b[2] => ram_block11a7.PORTBADDR2
+address_b[2] => ram_block11a8.PORTBADDR2
+address_b[2] => ram_block11a9.PORTBADDR2
+address_b[2] => ram_block11a10.PORTBADDR2
+address_b[2] => ram_block11a11.PORTBADDR2
+address_b[2] => ram_block11a12.PORTBADDR2
+address_b[2] => ram_block11a13.PORTBADDR2
+address_b[2] => ram_block11a14.PORTBADDR2
+address_b[2] => ram_block11a15.PORTBADDR2
+address_b[3] => ram_block11a0.PORTBADDR3
+address_b[3] => ram_block11a1.PORTBADDR3
+address_b[3] => ram_block11a2.PORTBADDR3
+address_b[3] => ram_block11a3.PORTBADDR3
+address_b[3] => ram_block11a4.PORTBADDR3
+address_b[3] => ram_block11a5.PORTBADDR3
+address_b[3] => ram_block11a6.PORTBADDR3
+address_b[3] => ram_block11a7.PORTBADDR3
+address_b[3] => ram_block11a8.PORTBADDR3
+address_b[3] => ram_block11a9.PORTBADDR3
+address_b[3] => ram_block11a10.PORTBADDR3
+address_b[3] => ram_block11a11.PORTBADDR3
+address_b[3] => ram_block11a12.PORTBADDR3
+address_b[3] => ram_block11a13.PORTBADDR3
+address_b[3] => ram_block11a14.PORTBADDR3
+address_b[3] => ram_block11a15.PORTBADDR3
+address_b[4] => ram_block11a0.PORTBADDR4
+address_b[4] => ram_block11a1.PORTBADDR4
+address_b[4] => ram_block11a2.PORTBADDR4
+address_b[4] => ram_block11a3.PORTBADDR4
+address_b[4] => ram_block11a4.PORTBADDR4
+address_b[4] => ram_block11a5.PORTBADDR4
+address_b[4] => ram_block11a6.PORTBADDR4
+address_b[4] => ram_block11a7.PORTBADDR4
+address_b[4] => ram_block11a8.PORTBADDR4
+address_b[4] => ram_block11a9.PORTBADDR4
+address_b[4] => ram_block11a10.PORTBADDR4
+address_b[4] => ram_block11a11.PORTBADDR4
+address_b[4] => ram_block11a12.PORTBADDR4
+address_b[4] => ram_block11a13.PORTBADDR4
+address_b[4] => ram_block11a14.PORTBADDR4
+address_b[4] => ram_block11a15.PORTBADDR4
+addressstall_b => ram_block11a0.PORTBADDRSTALL
+addressstall_b => ram_block11a1.PORTBADDRSTALL
+addressstall_b => ram_block11a2.PORTBADDRSTALL
+addressstall_b => ram_block11a3.PORTBADDRSTALL
+addressstall_b => ram_block11a4.PORTBADDRSTALL
+addressstall_b => ram_block11a5.PORTBADDRSTALL
+addressstall_b => ram_block11a6.PORTBADDRSTALL
+addressstall_b => ram_block11a7.PORTBADDRSTALL
+addressstall_b => ram_block11a8.PORTBADDRSTALL
+addressstall_b => ram_block11a9.PORTBADDRSTALL
+addressstall_b => ram_block11a10.PORTBADDRSTALL
+addressstall_b => ram_block11a11.PORTBADDRSTALL
+addressstall_b => ram_block11a12.PORTBADDRSTALL
+addressstall_b => ram_block11a13.PORTBADDRSTALL
+addressstall_b => ram_block11a14.PORTBADDRSTALL
+addressstall_b => ram_block11a15.PORTBADDRSTALL
+clock0 => ram_block11a0.CLK0
+clock0 => ram_block11a1.CLK0
+clock0 => ram_block11a2.CLK0
+clock0 => ram_block11a3.CLK0
+clock0 => ram_block11a4.CLK0
+clock0 => ram_block11a5.CLK0
+clock0 => ram_block11a6.CLK0
+clock0 => ram_block11a7.CLK0
+clock0 => ram_block11a8.CLK0
+clock0 => ram_block11a9.CLK0
+clock0 => ram_block11a10.CLK0
+clock0 => ram_block11a11.CLK0
+clock0 => ram_block11a12.CLK0
+clock0 => ram_block11a13.CLK0
+clock0 => ram_block11a14.CLK0
+clock0 => ram_block11a15.CLK0
+clock1 => ram_block11a0.CLK1
+clock1 => ram_block11a1.CLK1
+clock1 => ram_block11a2.CLK1
+clock1 => ram_block11a3.CLK1
+clock1 => ram_block11a4.CLK1
+clock1 => ram_block11a5.CLK1
+clock1 => ram_block11a6.CLK1
+clock1 => ram_block11a7.CLK1
+clock1 => ram_block11a8.CLK1
+clock1 => ram_block11a9.CLK1
+clock1 => ram_block11a10.CLK1
+clock1 => ram_block11a11.CLK1
+clock1 => ram_block11a12.CLK1
+clock1 => ram_block11a13.CLK1
+clock1 => ram_block11a14.CLK1
+clock1 => ram_block11a15.CLK1
+clocken1 => ram_block11a0.ENA1
+clocken1 => ram_block11a1.ENA1
+clocken1 => ram_block11a2.ENA1
+clocken1 => ram_block11a3.ENA1
+clocken1 => ram_block11a4.ENA1
+clocken1 => ram_block11a5.ENA1
+clocken1 => ram_block11a6.ENA1
+clocken1 => ram_block11a7.ENA1
+clocken1 => ram_block11a8.ENA1
+clocken1 => ram_block11a9.ENA1
+clocken1 => ram_block11a10.ENA1
+clocken1 => ram_block11a11.ENA1
+clocken1 => ram_block11a12.ENA1
+clocken1 => ram_block11a13.ENA1
+clocken1 => ram_block11a14.ENA1
+clocken1 => ram_block11a15.ENA1
+data_a[0] => ram_block11a0.PORTADATAIN
+data_a[1] => ram_block11a1.PORTADATAIN
+data_a[2] => ram_block11a2.PORTADATAIN
+data_a[3] => ram_block11a3.PORTADATAIN
+data_a[4] => ram_block11a4.PORTADATAIN
+data_a[5] => ram_block11a5.PORTADATAIN
+data_a[6] => ram_block11a6.PORTADATAIN
+data_a[7] => ram_block11a7.PORTADATAIN
+data_a[8] => ram_block11a8.PORTADATAIN
+data_a[9] => ram_block11a9.PORTADATAIN
+data_a[10] => ram_block11a10.PORTADATAIN
+data_a[11] => ram_block11a11.PORTADATAIN
+data_a[12] => ram_block11a12.PORTADATAIN
+data_a[13] => ram_block11a13.PORTADATAIN
+data_a[14] => ram_block11a14.PORTADATAIN
+data_a[15] => ram_block11a15.PORTADATAIN
+wren_a => ram_block11a0.PORTAWE
+wren_a => ram_block11a1.PORTAWE
+wren_a => ram_block11a2.PORTAWE
+wren_a => ram_block11a3.PORTAWE
+wren_a => ram_block11a4.PORTAWE
+wren_a => ram_block11a5.PORTAWE
+wren_a => ram_block11a6.PORTAWE
+wren_a => ram_block11a7.PORTAWE
+wren_a => ram_block11a8.PORTAWE
+wren_a => ram_block11a9.PORTAWE
+wren_a => ram_block11a10.PORTAWE
+wren_a => ram_block11a11.PORTAWE
+wren_a => ram_block11a12.PORTAWE
+wren_a => ram_block11a13.PORTAWE
+wren_a => ram_block11a14.PORTAWE
+wren_a => ram_block11a15.PORTAWE
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|alt_synch_pipe_06d:rs_dgwp
+clock => dffpipe_vu8:dffpipe12.clock
+d[0] => dffpipe_vu8:dffpipe12.d[0]
+d[1] => dffpipe_vu8:dffpipe12.d[1]
+d[2] => dffpipe_vu8:dffpipe12.d[2]
+d[3] => dffpipe_vu8:dffpipe12.d[3]
+d[4] => dffpipe_vu8:dffpipe12.d[4]
+d[5] => dffpipe_vu8:dffpipe12.d[5]
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|alt_synch_pipe_06d:rs_dgwp|dffpipe_vu8:dffpipe12
+clock => dffe13a[5].CLK
+clock => dffe13a[4].CLK
+clock => dffe13a[3].CLK
+clock => dffe13a[2].CLK
+clock => dffe13a[1].CLK
+clock => dffe13a[0].CLK
+clock => dffe14a[5].CLK
+clock => dffe14a[4].CLK
+clock => dffe14a[3].CLK
+clock => dffe14a[2].CLK
+clock => dffe14a[1].CLK
+clock => dffe14a[0].CLK
+d[0] => dffe13a[0].IN0
+d[1] => dffe13a[1].IN0
+d[2] => dffe13a[2].IN0
+d[3] => dffe13a[3].IN0
+d[4] => dffe13a[4].IN0
+d[5] => dffe13a[5].IN0
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|alt_synch_pipe_16d:ws_dgrp
+clock => dffpipe_0v8:dffpipe15.clock
+d[0] => dffpipe_0v8:dffpipe15.d[0]
+d[1] => dffpipe_0v8:dffpipe15.d[1]
+d[2] => dffpipe_0v8:dffpipe15.d[2]
+d[3] => dffpipe_0v8:dffpipe15.d[3]
+d[4] => dffpipe_0v8:dffpipe15.d[4]
+d[5] => dffpipe_0v8:dffpipe15.d[5]
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|alt_synch_pipe_16d:ws_dgrp|dffpipe_0v8:dffpipe15
+clock => dffe16a[5].CLK
+clock => dffe16a[4].CLK
+clock => dffe16a[3].CLK
+clock => dffe16a[2].CLK
+clock => dffe16a[1].CLK
+clock => dffe16a[0].CLK
+clock => dffe17a[5].CLK
+clock => dffe17a[4].CLK
+clock => dffe17a[3].CLK
+clock => dffe17a[2].CLK
+clock => dffe17a[1].CLK
+clock => dffe17a[0].CLK
+d[0] => dffe16a[0].IN0
+d[1] => dffe16a[1].IN0
+d[2] => dffe16a[2].IN0
+d[3] => dffe16a[3].IN0
+d[4] => dffe16a[4].IN0
+d[5] => dffe16a[5].IN0
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|cmpr_c66:rdempty_eq_comp
+dataa[0] => data_wire[0].IN0
+dataa[1] => data_wire[0].IN0
+dataa[2] => data_wire[1].IN0
+dataa[3] => data_wire[1].IN0
+dataa[4] => data_wire[2].IN0
+dataa[5] => data_wire[2].IN0
+datab[0] => data_wire[0].IN1
+datab[1] => data_wire[0].IN1
+datab[2] => data_wire[1].IN1
+datab[3] => data_wire[1].IN1
+datab[4] => data_wire[2].IN1
+datab[5] => data_wire[2].IN1
+
+
+|hw|txmodule:inst4|TxVoice:b2v_inst10|fifo:b2v_inst3|dcfifo:dcfifo_component|dcfifo_mte1:auto_generated|cmpr_c66:wrfull_eq_comp
+dataa[0] => data_wire[0].IN0
+dataa[1] => data_wire[0].IN0
+dataa[2] => data_wire[1].IN0
+dataa[3] => data_wire[1].IN0
+dataa[4] => data_wire[2].IN0
+dataa[5] => data_wire[2].IN0
+datab[0] => data_wire[0].IN1
+datab[1] => data_wire[0].IN1
+datab[2] => data_wire[1].IN1
+datab[3] => data_wire[1].IN1
+datab[4] => data_wire[2].IN1
+datab[5] => data_wire[2].IN1
+
+
+|hw|txmodule:inst4|transmitter:b2v_inst11
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+valid => fifodata.OUTPUTSELECT
+data[0] => fifodata.DATAB
+data[1] => fifodata.DATAB
+data[2] => fifodata.DATAB
+data[3] => fifodata.DATAB
+data[4] => fifodata.DATAB
+data[5] => fifodata.DATAB
+data[6] => fifodata.DATAB
+data[7] => fifodata.DATAB
+data[8] => fifodata.DATAB
+data[9] => fifodata.DATAB
+data[10] => fifodata.DATAB
+data[11] => fifodata.DATAB
+data[12] => fifodata.DATAB
+data[13] => fifodata.DATAB
+data[14] => fifodata.DATAB
+data[15] => fifodata.DATAB
+shk_ch1[0] => data0.DATAB
+shk_ch1[1] => data0.DATAB
+shk_ch2[0] => data0.DATAB
+shk_ch2[1] => data0.DATAB
+fxs => tx.DATAB
+io => data0.DATAB
+clk => even_bit.CLK
+clk => crc[0].CLK
+clk => crc[1].CLK
+clk => crc[2].CLK
+clk => crc[3].CLK
+clk => crc[4].CLK
+clk => crc[5].CLK
+clk => crc[6].CLK
+clk => crc[7].CLK
+clk => crc[8].CLK
+clk => crc[9].CLK
+clk => crc[10].CLK
+clk => crc[11].CLK
+clk => crc[12].CLK
+clk => crc[13].CLK
+clk => crc[14].CLK
+clk => crc[15].CLK
+clk => data2[0].CLK
+clk => data2[1].CLK
+clk => data2[2].CLK
+clk => data2[3].CLK
+clk => data2[4].CLK
+clk => data2[5].CLK
+clk => data2[6].CLK
+clk => data2[7].CLK
+clk => data1[0].CLK
+clk => data1[1].CLK
+clk => data1[2].CLK
+clk => data1[3].CLK
+clk => data1[4].CLK
+clk => data1[5].CLK
+clk => data1[6].CLK
+clk => data1[7].CLK
+clk => crc_tmp[0].CLK
+clk => crc_tmp[1].CLK
+clk => crc_tmp[2].CLK
+clk => crc_tmp[3].CLK
+clk => crc_tmp[4].CLK
+clk => crc_tmp[5].CLK
+clk => crc_tmp[6].CLK
+clk => crc_tmp[7].CLK
+clk => crc_tmp[8].CLK
+clk => crc_tmp[9].CLK
+clk => crc_tmp[10].CLK
+clk => crc_tmp[11].CLK
+clk => crc_tmp[12].CLK
+clk => crc_tmp[13].CLK
+clk => crc_tmp[14].CLK
+clk => crc_tmp[15].CLK
+clk => fifodata[0].CLK
+clk => fifodata[1].CLK
+clk => fifodata[2].CLK
+clk => fifodata[3].CLK
+clk => fifodata[4].CLK
+clk => fifodata[5].CLK
+clk => fifodata[6].CLK
+clk => fifodata[7].CLK
+clk => fifodata[8].CLK
+clk => fifodata[9].CLK
+clk => fifodata[10].CLK
+clk => fifodata[11].CLK
+clk => fifodata[12].CLK
+clk => fifodata[13].CLK
+clk => fifodata[14].CLK
+clk => fifodata[15].CLK
+clk => data0[0].CLK
+clk => data0[1].CLK
+clk => data0[2].CLK
+clk => data0[3].CLK
+clk => data0[4].CLK
+clk => data0[5].CLK
+clk => data0[6].CLK
+clk => data0[7].CLK
+clk => rq~reg0.CLK
+clk => head[0].CLK
+clk => head[1].CLK
+clk => head[2].CLK
+clk => head[3].CLK
+clk => head[4].CLK
+clk => head[5].CLK
+clk => head[6].CLK
+clk => head[7].CLK
+clk => head[8].CLK
+clk => head[9].CLK
+clk => head[10].CLK
+clk => head[11].CLK
+clk => head[12].CLK
+clk => head[13].CLK
+clk => head[14].CLK
+clk => head[15].CLK
+clk => head[16].CLK
+clk => head[17].CLK
+clk => head[18].CLK
+clk => head[19].CLK
+clk => head[20].CLK
+clk => head[21].CLK
+clk => head[22].CLK
+clk => head[23].CLK
+clk => head[24].CLK
+clk => head[25].CLK
+clk => head[26].CLK
+clk => head[27].CLK
+clk => head[28].CLK
+clk => head[29].CLK
+clk => head[30].CLK
+clk => head[31].CLK
+clk => tx~reg0.CLK
+clk => cnt[0].CLK
+clk => cnt[1].CLK
+clk => cnt[2].CLK
+clk => cnt[3].CLK
+clk => cnt[4].CLK
+clk => cnt[5].CLK
+clk => cnt[6].CLK
+clk => cnt[7].CLK
+clk => cnt[8].CLK
+clk => cnt[9].CLK
+clk => cnt[10].CLK
+
+
+|hw|txmodule:inst4|trans_4heads:b2v_inst16
+din0 => tx.DATAB
+din1 => tx.DATAB
+shk_ch1[0] => tx.DATAB
+shk_ch1[1] => tx.DATAB
+shk_ch2[0] => tx.DATAB
+shk_ch2[1] => tx.DATAB
+fxs => tx.DATAB
+iot => tx.DATAB
+clk2m => even_bit.CLK
+clk2m => tail[0].CLK
+clk2m => tail[1].CLK
+clk2m => tail[2].CLK
+clk2m => tail[3].CLK
+clk2m => tail[4].CLK
+clk2m => tail[5].CLK
+clk2m => tail[6].CLK
+clk2m => tail[7].CLK
+clk2m => head[0].CLK
+clk2m => head[1].CLK
+clk2m => head[2].CLK
+clk2m => head[3].CLK
+clk2m => head[4].CLK
+clk2m => head[5].CLK
+clk2m => head[6].CLK
+clk2m => head[7].CLK
+clk2m => head[8].CLK
+clk2m => head[9].CLK
+clk2m => head[10].CLK
+clk2m => head[11].CLK
+clk2m => head[12].CLK
+clk2m => head[13].CLK
+clk2m => head[14].CLK
+clk2m => head[15].CLK
+clk2m => head[16].CLK
+clk2m => head[17].CLK
+clk2m => head[18].CLK
+clk2m => head[19].CLK
+clk2m => head[20].CLK
+clk2m => head[21].CLK
+clk2m => head[22].CLK
+clk2m => head[23].CLK
+clk2m => head[24].CLK
+clk2m => head[25].CLK
+clk2m => head[26].CLK
+clk2m => head[27].CLK
+clk2m => head[28].CLK
+clk2m => head[29].CLK
+clk2m => head[30].CLK
+clk2m => head[31].CLK
+clk2m => tx~reg0.CLK
+clk2m => fsx[0]~reg0.CLK
+clk2m => fsx[1]~reg0.CLK
+clk2m => cnt[0].CLK
+clk2m => cnt[1].CLK
+clk2m => cnt[2].CLK
+clk2m => cnt[3].CLK
+clk2m => cnt[4].CLK
+clk2m => cnt[5].CLK
+clk2m => cnt[6].CLK
+clk2m => cnt[7].CLK
+
+

@@ -1,0 +1,126 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 1991-2011 Altera Corporation
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, Altera MegaCore Function License 
+# Agreement, or other applicable license agreement, including, 
+# without limitation, that your use is for the sole purpose of 
+# programming logic devices manufactured by Altera and sold by 
+# Altera or its authorized distributors.  Please refer to the 
+# applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus II 64-Bit
+# Version 11.0 Build 208 07/03/2011 Service Pack 1 SJ Full Version
+# Date created = 15:36:01  June 19, 2015
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		hw_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus II software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22I7
+set_global_assignment -name TOP_LEVEL_ENTITY hw
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "11.0 SP1"
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "15:36:01  JUNE 19, 2015"
+set_global_assignment -name LAST_QUARTUS_VERSION "20.1.0 Standard Edition"
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP "-40"
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name ENABLE_INIT_DONE_OUTPUT OFF
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "2.5 V"
+set_global_assignment -name USE_CONFIGURATION_DEVICE ON
+set_global_assignment -name CYCLONEIII_CONFIGURATION_DEVICE AUTO
+set_global_assignment -name CRC_ERROR_OPEN_DRAIN OFF
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -fall
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -fall
+set_global_assignment -name PHYSICAL_SYNTHESIS_EFFORT NORMAL
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_RETIMING OFF
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA OFF
+set_global_assignment -name OPTIMIZE_HOLD_TIMING "ALL PATHS"
+set_global_assignment -name OPTIMIZE_MULTI_CORNER_TIMING OFF
+set_global_assignment -name PHYSICAL_SYNTHESIS_COMBO_LOGIC OFF
+set_global_assignment -name PHYSICAL_SYNTHESIS_ASYNCHRONOUS_SIGNAL_PIPELINING OFF
+set_global_assignment -name PHYSICAL_SYNTHESIS_REGISTER_DUPLICATION OFF
+set_global_assignment -name PHYSICAL_SYNTHESIS_MAP_LOGIC_TO_MEMORY_FOR_AREA OFF
+set_global_assignment -name VERILOG_FILE div128.v
+set_global_assignment -name VERILOG_FILE relay.v
+set_global_assignment -name VERILOG_FILE div321.v
+set_global_assignment -name VERILOG_FILE bitsync_low.v
+set_global_assignment -name VERILOG_FILE txsel.v
+set_global_assignment -name VERILOG_FILE select.v
+set_global_assignment -name VERILOG_FILE piso1.v
+set_global_assignment -name VERILOG_FILE rxsel.v
+set_global_assignment -name VERILOG_FILE transmitter.v
+set_global_assignment -name VERILOG_FILE fifo2.v
+set_global_assignment -name VERILOG_FILE fifo.v
+set_global_assignment -name VERILOG_FILE sipo.v
+set_global_assignment -name VERILOG_FILE TxVoice.v
+set_global_assignment -name VERILOG_FILE receiver.v
+set_global_assignment -name VERILOG_FILE fxoled.v
+set_global_assignment -name VERILOG_FILE checklinecutoff.v
+set_global_assignment -name VERILOG_FILE checklinestatus.v
+set_global_assignment -name VERILOG_FILE div32.v
+set_global_assignment -name VERILOG_FILE piso.v
+set_global_assignment -name VERILOG_FILE Ctr.v
+set_global_assignment -name BDF_FILE hw.bdf
+set_global_assignment -name VERILOG_FILE hookcheck.v
+set_global_assignment -name VERILOG_FILE clk1s.v
+set_global_assignment -name VERILOG_FILE ctrled.v
+set_global_assignment -name VERILOG_FILE ringctr.v
+set_global_assignment -name VERILOG_FILE phone_task.v
+set_global_assignment -name VERILOG_FILE sync.v
+set_global_assignment -name VERILOG_FILE recv_4heads.v
+set_global_assignment -name VERILOG_FILE kongzhi.v
+set_global_assignment -name VERILOG_FILE weifen.v
+set_global_assignment -name VERILOG_FILE d.v
+set_global_assignment -name VERILOG_FILE shizhongyuan.v
+set_global_assignment -name VERILOG_FILE trans_4heads.v
+set_global_assignment -name VERILOG_FILE PLL.v
+set_global_assignment -name VERILOG_FILE clk.v
+set_global_assignment -name VERILOG_FILE div10.v
+set_global_assignment -name BDF_FILE zhenxing.bdf
+set_global_assignment -name BDF_FILE conn_ctr.bdf
+set_global_assignment -name BDF_FILE changefxsLine.bdf
+set_global_assignment -name BDF_FILE checkcutoff.bdf
+set_global_assignment -name BDF_FILE bpiso.bdf
+set_global_assignment -name BDF_FILE phonectr.bdf
+set_global_assignment -name BDF_FILE bitsync.bdf
+set_global_assignment -name VERILOG_FILE div256.v
+set_global_assignment -name BDF_FILE rxmodule.bdf
+set_global_assignment -name BDF_FILE txmodule.bdf
+set_global_assignment -name QIP_FILE clkctr.qip
+set_global_assignment -name BDF_FILE clkmux.bdf
+set_global_assignment -name BDF_FILE high_bitsync.bdf
+set_global_assignment -name QIP_FILE fifo0.qip
+set_global_assignment -name QIP_FILE mux.qip
+set_global_assignment -name QIP_FILE vmux.qip
+set_global_assignment -name QIP_FILE bmux.qip
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

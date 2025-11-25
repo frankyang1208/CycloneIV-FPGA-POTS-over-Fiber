@@ -1,0 +1,12 @@
+Warning: Node: div256:inst6|out was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: bitsync:inst4|inst5 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: PhoneCtr:inst2|clk1s:inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: PhoneCtr:inst3|clk1s:inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: div256:inst6|out was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: bitsync:inst4|inst5 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: PhoneCtr:inst2|clk1s:inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: PhoneCtr:inst3|clk1s:inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: div256:inst6|out was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: bitsync:inst4|inst5 was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: PhoneCtr:inst2|clk1s:inst2|clk was determined to be a clock but was found without an associated clock assignment.
+Warning: Node: PhoneCtr:inst3|clk1s:inst2|clk was determined to be a clock but was found without an associated clock assignment.

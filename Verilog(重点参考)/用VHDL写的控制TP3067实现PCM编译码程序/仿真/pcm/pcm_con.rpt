@@ -1,0 +1,701 @@
+Project Information                                d:\maxplus2\pcm\pcm_con.rpt
+
+MAX+plus II Compiler Report File
+Version 10.2 07/10/2002
+Compiled: 01/17/2008 19:17:38
+
+Copyright (C) 1988-2002 Altera Corporation
+Any megafunction design, and related net list (encrypted or decrypted),
+support information, device programming or simulation file, and any other
+associated documentation or information provided by Altera or a partner
+under Altera's Megafunction Partnership Program may be used only to
+program PLD devices (but not masked PLD devices) from Altera.  Any other
+use of such megafunction design, net list, support information, device
+programming or simulation file, or any other related documentation or
+information is prohibited for any other purpose, including, but not
+limited to modification, reverse engineering, de-compiling, or use with
+any other silicon devices, unless such use is explicitly licensed under
+a separate agreement with Altera or a megafunction partner.  Title to
+the intellectual property, including patents, copyrights, trademarks,
+trade secrets, or maskworks, embodied in any such megafunction design,
+net list, support information, device programming or simulation file, or
+any other related documentation or information provided by Altera or a
+megafunction partner, remains with Altera, the megafunction partner, or
+their respective licensors.  No other licenses, including any licenses
+needed under any third party's intellectual property, are provided herein.
+
+
+
+***** Project compilation was successful
+
+
+PCM_CON
+
+
+** DEVICE SUMMARY **
+
+Chip/                     Input   Output   Bidir         Shareable
+POF       Device          Pins    Pins     Pins     LCs  Expanders  % Utilized
+
+pcm_con   EPM9320LC84-15   21       5        0      31      11          9  %
+
+User Pins:                 21       5        0  
+
+
+
+Project Information                                d:\maxplus2\pcm\pcm_con.rpt
+
+** AUTO GLOBAL SIGNALS **
+
+
+
+INFO: Signal 'clk' chosen for auto global Clock
+
+
+Project Information                                d:\maxplus2\pcm\pcm_con.rpt
+
+** FILE HIERARCHY **
+
+
+
+|lpm_add_sub:49|
+|lpm_add_sub:49|addcore:adder|
+|lpm_add_sub:49|addcore:adder|addcore:adder0|
+|lpm_add_sub:49|altshift:result_ext_latency_ffs|
+|lpm_add_sub:49|altshift:carry_ext_latency_ffs|
+|lpm_add_sub:49|altshift:oflow_ext_latency_ffs|
+|lpm_add_sub:164|
+|lpm_add_sub:164|addcore:adder|
+|lpm_add_sub:164|addcore:adder|addcore:adder1|
+|lpm_add_sub:164|addcore:adder|addcore:adder0|
+|lpm_add_sub:164|altshift:result_ext_latency_ffs|
+|lpm_add_sub:164|altshift:carry_ext_latency_ffs|
+|lpm_add_sub:164|altshift:oflow_ext_latency_ffs|
+|lpm_add_sub:1000|
+|lpm_add_sub:1000|addcore:adder|
+|lpm_add_sub:1000|addcore:adder|addcore:adder0|
+|lpm_add_sub:1000|altshift:result_ext_latency_ffs|
+|lpm_add_sub:1000|altshift:carry_ext_latency_ffs|
+|lpm_add_sub:1000|altshift:oflow_ext_latency_ffs|
+
+
+Device-Specific Information:                       d:\maxplus2\pcm\pcm_con.rpt
+pcm_con
+
+***** Logic for device 'pcm_con' compiled without errors.
+
+
+
+
+Device: EPM9320LC84-15
+
+Device Options:
+    Turbo Bit                                    = ON
+    Security Bit                                 = OFF
+    User Code                                  = ffff
+    MultiVolt I/O                              = OFF
+
+                                                                              
+               c     R  R        R  R  R  R     c  R  R  R  R     R  R  R  R  
+               o     E  E        E  E  E  E     o  E  E  E  E     E  E  E  E  
+               d     S  S  i     S  S  S  S     d  S  S  S  S     S  S  S  S  
+               e  t  E  E  n     E  E  E  E     e  E  E  E  E  V  E  E  E  E  
+               _  o  R  R  c     R  R  R  R     _  R  R  R  R  C  R  R  R  R  
+               i  _  V  V  o  G  V  V  V  V  c  d  V  V  V  V  C  V  V  V  V  
+               n  D  E  E  d  N  E  E  E  E  l  e  E  E  E  E  I  E  E  E  E  
+               0  r  D  D  e  D  D  D  D  D  k  2  D  D  D  D  O  D  D  D  D  
+             -----------------------------------------------------------------_ 
+           /  11 10  9  8  7  6  5  4  3  2  1 84 83 82 81 80 79 78 77 76 75   | 
+ code_in2 | 12                                                              74 | RESERVED 
+decode_en | 13                                                              73 | RESERVED 
+   VCCINT | 14                                                              72 | incode_en 
+    VCCIO | 15                                                              71 | VCCINT 
+ code_de5 | 16                                                              70 | GND 
+ code_de3 | 17                                                              69 | code_de6 
+      GND | 18                                                              68 | code_de4 
+ code_in5 | 19                                                              67 | GND 
+ code_in7 | 20                                                              66 | code_in4 
+   VCCINT | 21                                                              65 | code_in6 
+ code_de1 | 22                        EPM9320LC84-15                        64 | VCCINT 
+   pcm_in | 23                                                              63 | cp_out 
+      GND | 24                                                              62 | code_de0 
+      GND | 25                                                              61 | GND 
+ RESERVED | 26                                                              60 | VCCIO 
+ RESERVED | 27                                                              59 | RESERVED 
+   VCCINT | 28                                                              58 | RESERVED 
+     N.C. | 29                                                              57 | VCCINT 
+     #TDO | 30                                                              56 | ^VPP 
+ code_in3 | 31                                                              55 | #TMS 
+ code_de7 | 32                                                              54 | RESERVED 
+          |_  33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53  _| 
+            ------------------------------------------------------------------ 
+               c  t  p  R  V  R  R  R  R  #  #  R  R  d  R  G  R  R  R  R  R  
+               o  o  c  E  C  E  E  E  E  T  T  E  E  e  E  N  E  E  E  E  E  
+               d  _  m  S  C  S  S  S  S  D  C  S  S  c  S  D  S  S  S  S  S  
+               e  D  _  E  I  E  E  E  E  I  K  E  E  o  E     E  E  E  E  E  
+               _  x  o  R  O  R  R  R  R        R  R  d  R     R  R  R  R  R  
+               i     u  V     V  V  V  V        V  V  e  V     V  V  V  V  V  
+               n     t  E     E  E  E  E        E  E     E     E  E  E  E  E  
+               1        D     D  D  D  D        D  D     D     D  D  D  D  D  
+                                                                              
+
+
+N.C. = No Connect. This pin has no internal connection to the device.
+VCCINT = Dedicated power pin, which MUST be connected to VCC (5.0 volts).
+VCCIO = Dedicated power pin, which MUST be connected to VCC (5.0 volts).
+GND = Dedicated ground pin or unused dedicated input, which MUST be connected to GND.
+RESERVED = Unused I/O pin, which MUST be left unconnected.
+
+# = JTAG Boundary-Scan Testing/In-System Programming or Configuration Pin. The JTAG inputs TMS and TDI should be tied to VCC and TCK should be tied to GND when not in use.
+& = JTAG pin used for I/O. When used as user I/O, JTAG pins must be kept stable before and during configuration.  JTAG pin stability prevents accidental loading of JTAG instructions.
+
+
+Device-Specific Information:                       d:\maxplus2\pcm\pcm_con.rpt
+pcm_con
+
+** RESOURCE USAGE **
+
+Logic                Column       Row                                   
+Array                Interconnect Interconnect         Clears/     External    Shareable
+Block   Logic Cells  Driven       Driven       Clocks  Presets   Interconnect  Expanders
+B1       5/16( 31%)   3/16( 18%)   0/16(  0%)    0/2    0/2       6/33( 18%)    1/16(  6%)  
+B3       2/16( 12%)   1/16(  6%)   1/16(  6%)    0/2    0/2       0/33(  0%)    0/16(  0%)  
+C2      11/16( 68%)   2/16( 12%)   1/16(  6%)    0/2    0/2      11/33( 33%)    6/16( 37%)  
+D4      13/16( 81%)   1/16(  6%)   1/16(  6%)    0/2    0/2      10/33( 30%)    4/16( 25%)  
+
+
+Total dedicated input pins used:                 4/4      (100%)
+Total I/O pins used:                            22/56     ( 39%)
+Total logic cells used:                         31/320    (  9%)
+Total shareable expanders used:                  7/320    (  2%)
+Total Turbo logic cells used:                   31/320    (  9%)
+Total shareable expanders not available (n/a):   4/320    (  1%)
+Average fan-in:                                  5.93
+Total fan-in:                                   184
+
+Total input pins required:                      21
+Total input I/O cell registers required:         0
+Total output pins required:                      5
+Total output I/O cell registers required:        0
+Total buried I/O cell registers required:        0
+Total bidirectional pins required:               0
+Total logic cells required:                     31
+Total flipflops required:                       24
+Total product terms required:                   91
+Total logic cells lending parallel expanders:    0
+Total shareable expanders in database:           7
+Total packed registers required:                 0
+
+Synthesized logic cells:                         4/ 320   (  1%)
+
+Logic Cell Counts
+
+Column:  01  02  03  04  05  Total
+ A:      0   0   0   0   0      0
+ B:      5   0   2   0   0      7
+ C:      0  11   0   0   0     11
+ D:      0   0   0  13   0     13
+
+Total:   5  11   2  13   0     31
+
+
+
+Device-Specific Information:                       d:\maxplus2\pcm\pcm_con.rpt
+pcm_con
+
+** INPUTS **
+
+                                               Shareable
+                                               Expanders     Fan-In    Fan-Out
+ Pin     LC   Row  Col  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK  Name
+   1      -    -    --      INPUT  G            0      0   0    0    0    0    0  clk
+  62      -    B    --      INPUT               0      0   0    0    0    0    1  code_de0
+  22      -    B    --      INPUT               0      0   0    0    0    0    1  code_de1
+  84      -    -    --      INPUT               0      0   0    0    0    0    2  code_de2
+  17      -    D    --      INPUT               0      0   0    0    0    0    1  code_de3
+  68      -    D    --      INPUT               0      0   0    0    0    0    1  code_de4
+  16      -    D    --      INPUT               0      0   0    0    0    0    1  code_de5
+  69      -    D    --      INPUT               0      0   0    0    0    0    1  code_de6
+  32      -    -    01      INPUT               0      0   0    0    0    0    6  code_de7
+  11      -    -    01      INPUT               0      0   0    0    0    0    1  code_in0
+  33      -    -    01      INPUT               0      0   0    0    0    0    1  code_in1
+  12      -    -    01      INPUT               0      0   0    0    0    0    1  code_in2
+  31      -    -    01      INPUT               0      0   0    0    0    0    1  code_in3
+  66      -    C    --      INPUT               0      0   0    0    0    0    1  code_in4
+  19      -    C    --      INPUT               0      0   0    0    0    0    1  code_in5
+  65      -    C    --      INPUT               0      0   0    0    0    0    1  code_in6
+  20      -    C    --      INPUT               0      0   0    0    0    0    1  code_in7
+  13      -    -    --      INPUT               0      0   0    0    0    0    8  decode_en
+  72      -    -    --      INPUT               0      0   0    0    0    0    9  incode_en
+  23      -    B    --      INPUT               0      0   0    0    0    0    2  pcm_in
+  34      -    -    01      INPUT               0      0   0    0    0    0    1  to_Dx
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+G = Global Source. Fan-out destinations counted here do not include destinations
+that are driven using global routing resources. Refer to the Auto Global Signals,
+Clock Signals, Clear Signals, Synchronous Load Signals, and Synchronous Clear Signals
+Sections of this Report File for information on which signals' fan-outs are used as
+Clock, Clear, Preset, Output Enable, and synchronous Load signals.
+
+
+Device-Specific Information:                       d:\maxplus2\pcm\pcm_con.rpt
+pcm_con
+
+** OUTPUTS **
+
+                                               Shareable
+                                               Expanders     Fan-In    Fan-Out
+ Pin     LC   Row  Col  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK  Name
+  63      -    B    --     OUTPUT               0      0   0    0    1    0    0  cp_out
+  46      -    -    04     OUTPUT               0      0   0    0    1    0    0  decode
+   7      -    -    02     OUTPUT               0      0   0    0    1    0    0  incode
+  35      -    -    02        TRI               0      0   0    0    1    0    0  pcm_out
+  10      -    -    01        TRI               0      0   0    0    1    0    0  to_Dr
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+
+
+Device-Specific Information:                       d:\maxplus2\pcm\pcm_con.rpt
+pcm_con
+
+** BURIED LOGIC **
+
+                                               Shareable
+                                               Expanders     Fan-In    Fan-Out
+ IOC     LC   Row  Col  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK Name
+   -     16    C    02       SOFT    s t        0      0   0    0    4    0    0  pcm_out~1
+   -      3    B    01      LCELL      t        0      0   0    1    0    1    0  to_Dr~1
+   -      2    C    02       DFFE      t        0      0   0    1    9    1    0  :7
+   -      1    D    04       DFFE      t        1      1   0    1    5    1    0  :9
+   -     11    B    03       TFFE   +  t        0      0   0    0    1    1   22  clk_sys (:29)
+   -      7    D    04       DFFE      t        0      0   0    1    2    0    6  sreg7 (:30)
+   -      8    D    04       DFFE      t        0      0   0    1    2    0    2  sreg6 (:31)
+   -      9    D    04       DFFE      t        0      0   0    1    2    0    2  sreg5 (:32)
+   -     10    D    04       DFFE      t        0      0   0    1    2    0    2  sreg4 (:33)
+   -     11    D    04       DFFE      t        0      0   0    1    2    0    2  sreg3 (:34)
+   -      2    B    01       DFFE      t        0      0   0    1    2    0    3  sreg2 (:35)
+   -      4    B    01       DFFE      t        0      0   0    1    2    0    2  sreg1 (:36)
+   -      5    B    01       DFFE      t        0      0   0    2    1    0    2  sreg0 (:37)
+   -      1    B    03       TFFE   +  t        0      0   0    0    0    0    1  tem (:38)
+   -      9    C    02       TFFE      t        0      0   0    1    8    0    3  tim7 (:85)
+   -     10    C    02       TFFE      t        0      0   0    1    7    0    4  tim6 (:86)
+   -      8    C    02       TFFE      t        0      0   0    1    6    0    5  tim5 (:87)
+   -      7    C    02       TFFE      t        0      0   0    1    5    0    6  tim4 (:88)
+   -      3    C    02       TFFE      t        0      0   0    1    4    0    6  tim3 (:89)
+   -      4    C    02       TFFE      t        0      0   0    1    3    0    7  tim2 (:90)
+   -      5    C    02       DFFE      t        0      0   0    1    2    0    8  tim1 (:91)
+   -      6    C    02       TFFE      t        0      0   0    1    1    0    9  tim0 (:92)
+   -      1    C    02        XOR      t        6      0   1    9    8    1    0  :739
+   -     16    D    04       DFFE      t        2      2   0    1    6    0    4  cnt3 (:746)
+   -      2    D    04       DFFE      t        2      2   0    1    8    0    1  cnt2 (:747)
+   -      3    D    04       DFFE      t        2      2   0    1    7    0    2  cnt1 (:748)
+   -      4    D    04       DFFE      t        2      2   0    1    6    0    3  cnt0 (:749)
+   -      5    D    04        OR2      t        0      0   0    0    4    0    1  :1014
+   -      1    B    01        OR2    s t        1      0   1    3    3    0    5  ~1051~1
+   -      6    D    04        OR2    s t        1      0   1    3    3    0    5  ~1051~2
+   -     12    D    04        OR2    s t        1      0   1    3    3    0    5  ~1051~3
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+p = Packed register
+
+
+Device-Specific Information:                       d:\maxplus2\pcm\pcm_con.rpt
+pcm_con
+
+** FASTTRACK INTERCONNECT UTILIZATION **
+
+Row FastTrack Interconnect:
+
+         FastTrack                                 
+Row     Interconnect    Input Pins     Output Pins     Bidir Pins
+A:       0/ 96(  0%)    0/16(  0%)      0/16(  0%)     0/16(  0%)
+B:       6/ 96(  6%)    3/16( 18%)      1/16(  6%)     0/16(  0%)
+C:      12/ 96( 12%)    4/16( 25%)      0/16(  0%)     0/16(  0%)
+D:      11/ 96( 11%)    4/16( 25%)      0/16(  0%)     0/16(  0%)
+
+
+Column FastTrack Interconnect:
+
+         FastTrack                                 
+Column  Interconnect    Input Pins     Output Pins     Bidir Pins
+01:      9/48( 18%)     6/20( 30%)      1/20(  5%)       0/20(  0%)
+02:      2/48(  4%)     0/20(  0%)      2/20( 10%)       0/20(  0%)
+03:      1/48(  2%)     0/20(  0%)      0/20(  0%)       0/20(  0%)
+04:      1/48(  2%)     0/20(  0%)      1/20(  5%)       0/20(  0%)
+05:      0/48(  0%)     0/20(  0%)      0/20(  0%)       0/20(  0%)
+
+
+Device-Specific Information:                       d:\maxplus2\pcm\pcm_con.rpt
+pcm_con
+
+** EQUATIONS **
+
+clk      : INPUT;
+code_de0 : INPUT;
+code_de1 : INPUT;
+code_de2 : INPUT;
+code_de3 : INPUT;
+code_de4 : INPUT;
+code_de5 : INPUT;
+code_de6 : INPUT;
+code_de7 : INPUT;
+code_in0 : INPUT;
+code_in1 : INPUT;
+code_in2 : INPUT;
+code_in3 : INPUT;
+code_in4 : INPUT;
+code_in5 : INPUT;
+code_in6 : INPUT;
+code_in7 : INPUT;
+decode_en : INPUT;
+incode_en : INPUT;
+pcm_in   : INPUT;
+to_Dx    : INPUT;
+
+-- Node name is ':29' = 'clk_sys' 
+-- Equation name is 'clk_sys', location is LC11_B3, type is buried.
+clk_sys  = TFFE(!tem, GLOBAL( clk),  VCC,  VCC,  VCC);
+
+-- Node name is ':749' = 'cnt0' 
+-- Equation name is 'cnt0', location is LC4_D4, type is buried.
+cnt0     = DFFE( _EQ001 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ001 = !cnt0 & !cnt3 &  _X001;
+  _X001  = EXP(!_LC1_B1 & !_LC6_D4 & !_LC12_D4 &  _X002);
+  _X002  = EXP( code_de7 & !sreg7);
+
+-- Node name is ':748' = 'cnt1' 
+-- Equation name is 'cnt1', location is LC3_D4, type is buried.
+cnt1     = DFFE( _EQ002 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ002 = !cnt0 &  cnt1 & !cnt3 &  _X001
+         #  cnt0 & !cnt1 & !cnt3 &  _X001;
+  _X001  = EXP(!_LC1_B1 & !_LC6_D4 & !_LC12_D4 &  _X002);
+  _X002  = EXP( code_de7 & !sreg7);
+
+-- Node name is ':747' = 'cnt2' 
+-- Equation name is 'cnt2', location is LC2_D4, type is buried.
+cnt2     = DFFE( _EQ003 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ003 = !cnt1 &  cnt2 & !cnt3 &  _X001
+         # !cnt0 &  cnt2 & !cnt3 &  _X001
+         #  cnt0 &  cnt1 & !cnt2 & !cnt3 &  _X001;
+  _X001  = EXP(!_LC1_B1 & !_LC6_D4 & !_LC12_D4 &  _X002);
+  _X002  = EXP( code_de7 & !sreg7);
+
+-- Node name is ':746' = 'cnt3' 
+-- Equation name is 'cnt3', location is LC16_D4, type is buried.
+cnt3     = DFFE( _EQ004 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ004 =  _LC5_D4 &  _X001;
+  _X001  = EXP(!_LC1_B1 & !_LC6_D4 & !_LC12_D4 &  _X002);
+  _X002  = EXP( code_de7 & !sreg7);
+
+-- Node name is 'cp_out' 
+-- Equation name is 'cp_out', type is output 
+cp_out   =  clk_sys;
+
+-- Node name is 'decode' 
+-- Equation name is 'decode', type is output 
+decode   =  _LC1_D4;
+
+-- Node name is 'incode' 
+-- Equation name is 'incode', type is output 
+incode   =  _LC2_C2;
+
+-- Node name is 'pcm_out' 
+-- Equation name is 'pcm_out', type is output 
+pcm_out  = TRI(_LC1_C2, !_LC16_C2);
+
+-- Node name is 'pcm_out~1' 
+-- Equation name is 'pcm_out~1', location is LC16_C2, type is buried.
+-- synthesized logic cell 
+_LC16_C2 = LCELL( _EQ005 $  VCC);
+  _EQ005 = !tim4 & !tim5 & !tim6 & !tim7;
+
+-- Node name is ':37' = 'sreg0' 
+-- Equation name is 'sreg0', location is LC5_B1, type is buried.
+sreg0    = DFFE( _EQ006 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ006 =  decode_en &  pcm_in
+         # !decode_en &  sreg0;
+
+-- Node name is ':36' = 'sreg1' 
+-- Equation name is 'sreg1', location is LC4_B1, type is buried.
+sreg1    = DFFE( _EQ007 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ007 =  decode_en &  sreg0
+         # !decode_en &  sreg1;
+
+-- Node name is ':35' = 'sreg2' 
+-- Equation name is 'sreg2', location is LC2_B1, type is buried.
+sreg2    = DFFE( _EQ008 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ008 =  decode_en &  sreg1
+         # !decode_en &  sreg2;
+
+-- Node name is ':34' = 'sreg3' 
+-- Equation name is 'sreg3', location is LC11_D4, type is buried.
+sreg3    = DFFE( _EQ009 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ009 =  decode_en &  sreg2
+         # !decode_en &  sreg3;
+
+-- Node name is ':33' = 'sreg4' 
+-- Equation name is 'sreg4', location is LC10_D4, type is buried.
+sreg4    = DFFE( _EQ010 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ010 =  decode_en &  sreg3
+         # !decode_en &  sreg4;
+
+-- Node name is ':32' = 'sreg5' 
+-- Equation name is 'sreg5', location is LC9_D4, type is buried.
+sreg5    = DFFE( _EQ011 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ011 =  decode_en &  sreg4
+         # !decode_en &  sreg5;
+
+-- Node name is ':31' = 'sreg6' 
+-- Equation name is 'sreg6', location is LC8_D4, type is buried.
+sreg6    = DFFE( _EQ012 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ012 =  decode_en &  sreg5
+         # !decode_en &  sreg6;
+
+-- Node name is ':30' = 'sreg7' 
+-- Equation name is 'sreg7', location is LC7_D4, type is buried.
+sreg7    = DFFE( _EQ013 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ013 =  decode_en &  sreg6
+         # !decode_en &  sreg7;
+
+-- Node name is ':38' = 'tem' 
+-- Equation name is 'tem', location is LC1_B3, type is buried.
+tem      = TFFE( VCC, GLOBAL( clk),  VCC,  VCC,  VCC);
+
+-- Node name is ':92' = 'tim0' 
+-- Equation name is 'tim0', location is LC6_C2, type is buried.
+tim0     = TFFE( incode_en,  clk_sys,  VCC,  VCC,  VCC);
+
+-- Node name is ':91' = 'tim1' 
+-- Equation name is 'tim1', location is LC5_C2, type is buried.
+tim1     = DFFE( _EQ014 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ014 =  incode_en &  tim0 & !tim1
+         # !tim0 &  tim1
+         # !incode_en &  tim1;
+
+-- Node name is ':90' = 'tim2' 
+-- Equation name is 'tim2', location is LC4_C2, type is buried.
+tim2     = TFFE( _EQ015,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ015 =  incode_en &  tim0 &  tim1;
+
+-- Node name is ':89' = 'tim3' 
+-- Equation name is 'tim3', location is LC3_C2, type is buried.
+tim3     = TFFE( _EQ016,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ016 =  incode_en &  tim0 &  tim1 &  tim2;
+
+-- Node name is ':88' = 'tim4' 
+-- Equation name is 'tim4', location is LC7_C2, type is buried.
+tim4     = TFFE( _EQ017,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ017 =  incode_en &  tim0 &  tim1 &  tim2 &  tim3;
+
+-- Node name is ':87' = 'tim5' 
+-- Equation name is 'tim5', location is LC8_C2, type is buried.
+tim5     = TFFE( _EQ018,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ018 =  incode_en &  tim0 &  tim1 &  tim2 &  tim3 &  tim4;
+
+-- Node name is ':86' = 'tim6' 
+-- Equation name is 'tim6', location is LC10_C2, type is buried.
+tim6     = TFFE( _EQ019,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ019 =  incode_en &  tim0 &  tim1 &  tim2 &  tim3 &  tim4 &  tim5;
+
+-- Node name is ':85' = 'tim7' 
+-- Equation name is 'tim7', location is LC9_C2, type is buried.
+tim7     = TFFE( _EQ020,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ020 =  incode_en &  tim0 &  tim1 &  tim2 &  tim3 &  tim4 &  tim5 &  tim6;
+
+-- Node name is 'to_Dr' 
+-- Equation name is 'to_Dr', type is output 
+to_Dr    = TRI(to_Dr~1, !cnt3);
+
+-- Node name is 'to_Dr~1' 
+-- Equation name is 'to_Dr~1', location is LC3_B1, type is buried.
+to_Dr~1  = LCELL( pcm_in $  GND);
+
+-- Node name is ':7' 
+-- Equation name is '_LC2_C2', type is buried 
+_LC2_C2  = DFFE( _EQ021 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ021 =  incode_en &  tim0 &  tim1 &  tim2 &  tim3 &  tim4 &  tim5 &  tim6 & 
+              tim7
+         # !incode_en &  _LC2_C2;
+
+-- Node name is ':9' 
+-- Equation name is '_LC1_D4', type is buried 
+_LC1_D4  = DFFE( _EQ022 $  GND,  clk_sys,  VCC,  VCC,  VCC);
+  _EQ022 = !_LC1_B1 & !_LC6_D4 & !_LC12_D4 &  _X002;
+  _X002  = EXP( code_de7 & !sreg7);
+
+-- Node name is ':739' 
+-- Equation name is '_LC1_C2', type is buried 
+_LC1_C2  = LCELL( _EQ023 $  _EQ024);
+  _EQ023 = !code_in2 &  tim0 & !tim1 &  tim2 & !tim3 & !tim4 & !tim5 & !tim6 & 
+             !tim7 &  _X003 &  _X004 &  _X005 &  _X006 &  _X007
+         # !code_in1 & !tim0 &  tim1 &  tim2 & !tim3 & !tim4 & !tim5 & !tim6 & 
+             !tim7 &  _X003 &  _X004 &  _X005 &  _X006 &  _X007
+         # !code_in0 &  tim0 &  tim1 &  tim2 & !tim3 & !tim4 & !tim5 & !tim6 & 
+             !tim7 &  _X003 &  _X004 &  _X005 &  _X006 &  _X007
+         #  tim3 & !tim4 & !tim5 & !tim6 & !tim7 & !to_Dx &  _X003 &  _X004 & 
+              _X005 &  _X006 &  _X007;
+  _X003  = EXP(!code_in4 &  tim0 &  tim1 & !tim2 & !tim3);
+  _X004  = EXP(!code_in3 & !tim0 & !tim1 &  tim2 & !tim3);
+  _X005  = EXP(!code_in5 & !tim0 &  tim1 & !tim2 & !tim3);
+  _X006  = EXP(!code_in6 &  tim0 & !tim1 & !tim2 & !tim3);
+  _X007  = EXP(!code_in7 & !tim0 & !tim1 & !tim2 & !tim3);
+  _EQ024 = !tim4 & !tim5 & !tim6 & !tim7 &  _X003 &  _X004 &  _X005 &  _X006 & 
+              _X007;
+  _X003  = EXP(!code_in4 &  tim0 &  tim1 & !tim2 & !tim3);
+  _X004  = EXP(!code_in3 & !tim0 & !tim1 &  tim2 & !tim3);
+  _X005  = EXP(!code_in5 & !tim0 &  tim1 & !tim2 & !tim3);
+  _X006  = EXP(!code_in6 &  tim0 & !tim1 & !tim2 & !tim3);
+  _X007  = EXP(!code_in7 & !tim0 & !tim1 & !tim2 & !tim3);
+
+-- Node name is ':1014' 
+-- Equation name is '_LC5_D4', type is buried 
+_LC5_D4  = LCELL( _EQ025 $  GND);
+  _EQ025 =  cnt0 &  cnt1 &  cnt2
+         #  cnt3;
+
+-- Node name is '~1051~1' 
+-- Equation name is '~1051~1', location is LC1_B1, type is buried.
+-- synthesized logic cell 
+_LC1_B1  = LCELL( _EQ026 $  GND);
+  _EQ026 = !code_de2 &  sreg2
+         #  code_de1 & !sreg1
+         # !code_de1 &  sreg1
+         #  code_de0 & !sreg0
+         # !code_de0 &  sreg0;
+
+-- Node name is '~1051~2' 
+-- Equation name is '~1051~2', location is LC6_D4, type is buried.
+-- synthesized logic cell 
+_LC6_D4  = LCELL( _EQ027 $  GND);
+  _EQ027 =  code_de4 & !sreg4
+         # !code_de4 &  sreg4
+         #  code_de3 & !sreg3
+         # !code_de3 &  sreg3
+         #  code_de2 & !sreg2;
+
+-- Node name is '~1051~3' 
+-- Equation name is '~1051~3', location is LC12_D4, type is buried.
+-- synthesized logic cell 
+_LC12_D4 = LCELL( _EQ028 $  GND);
+  _EQ028 = !code_de7 &  sreg7
+         #  code_de6 & !sreg6
+         # !code_de6 &  sreg6
+         #  code_de5 & !sreg5
+         # !code_de5 &  sreg5;
+
+
+
+Project Information                                d:\maxplus2\pcm\pcm_con.rpt
+
+** COMPILATION SETTINGS & TIMES **
+
+Processing Menu Commands
+------------------------
+
+Design Doctor                             = off
+
+Logic Synthesis:
+
+   Synthesis Type Used                    = Multi-Level
+
+   Default Synthesis Style                = NORMAL
+
+      Logic option settings in 'NORMAL' style for 'MAX9000' family
+
+      DECOMPOSE_GATES                     = on
+      DUPLICATE_LOGIC_EXTRACTION          = on
+      MINIMIZATION                        = full
+      MULTI_LEVEL_FACTORING               = on
+      NOT_GATE_PUSH_BACK                  = on
+      PARALLEL_EXPANDERS                  = off
+      REDUCE_LOGIC                        = on
+      REFACTORIZATION                     = on
+      REGISTER_OPTIMIZATION               = on
+      RESYNTHESIZE_NETWORK                = on
+      SLOW_SLEW_RATE                      = off
+      SOFT_BUFFER_INSERTION               = on
+      SUBFACTOR_EXTRACTION                = on
+      TURBO_BIT                           = on
+      XOR_SYNTHESIS                       = on
+      IGNORE_SOFT_BUFFERS                 = off
+      USE_LPM_FOR_AHDL_OPERATORS          = off
+
+   Other logic synthesis settings:
+
+      Automatic Global Clock              = on
+      Automatic Global Clear              = on
+      Automatic Global Preset             = on
+      Automatic Global Output Enable      = on
+      Automatic Fast I/O                  = off
+      Automatic Register Packing          = off
+      Automatic Open-Drain Pins           = on
+      Automatic Implement in EAB          = off
+      One-Hot State Machine Encoding      = off
+      Optimize                            = 5
+
+Default Timing Specifications: None
+
+Cut All Bidir Feedback Timing Paths       = on
+Cut All Clear & Preset Timing Paths       = on
+
+Ignore Timing Assignments                 = off
+
+Functional SNF Extractor                  = off
+
+Linked SNF Extractor                      = off
+Timing SNF Extractor                      = on
+Optimize Timing SNF                       = off
+Generate AHDL TDO File                    = off
+Fitter Settings                           = NORMAL
+Smart Recompile                           = off
+Total Recompile                           = off
+
+Interfaces Menu Commands
+------------------------
+
+EDIF Netlist Writer                       = off
+Verilog Netlist Writer                    = off
+VHDL Netlist Writer                       = off
+
+Compilation Times
+-----------------
+
+   Compiler Netlist Extractor             00:00:00
+   Database Builder                       00:00:00
+   Logic Synthesizer                      00:00:01
+   Partitioner                            00:00:00
+   Fitter                                 00:00:01
+   Timing SNF Extractor                   00:00:00
+   Assembler                              00:00:03
+   --------------------------             --------
+   Total Time                             00:00:05
+
+
+Memory Allocated
+-----------------
+
+Peak memory allocated during compilation  = 11,991K

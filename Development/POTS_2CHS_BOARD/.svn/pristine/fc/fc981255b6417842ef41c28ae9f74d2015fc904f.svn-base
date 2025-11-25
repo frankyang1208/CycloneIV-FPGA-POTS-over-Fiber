@@ -1,0 +1,4 @@
+Warning (10268): Verilog HDL information at piso.v(22): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at recv_4heads.v(44): always construct contains both blocking and non-blocking assignments
+Warning (10268): Verilog HDL information at trans_4heads.v(30): always construct contains both blocking and non-blocking assignments
+Warning: Output pins are stuck at VCC or GND

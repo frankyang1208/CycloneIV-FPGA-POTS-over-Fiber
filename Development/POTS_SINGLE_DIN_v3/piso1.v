@@ -1,0 +1,46 @@
+module piso1(output reg dr,
+            output reg fsr,
+	   // output reg clr,
+            
+            input[7:0] datain,
+            //input ready,
+	     input lclk,
+	     input rdy); 
+           
+
+reg[7:0] count;
+
+reg enable;
+
+reg [7:0] q;
+
+initial
+begin
+   q = 8'h0;
+end
+
+always @(posedge lclk) 
+begin
+    begin
+        if (count == 8'd0)
+        begin
+              fsr <= 1'b1; 
+              q <= datain;
+        end
+        else if (count < 8'd9)
+        begin   
+               q[7:1] <= q[6:0]; 
+               dr <= q[7];
+               fsr <= 1'b0;
+        end
+        else 
+           begin
+            dr <= 1'b0;
+            fsr <= 1'b0;
+           end
+       
+        count = count +  8'd1;
+    end
+end
+
+endmodule                     

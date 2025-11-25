@@ -1,0 +1,158 @@
+NDB006
+The number of symbol table entries is: 1
+The length of the symbol table is: 13
+
+Index Hierarchy Path
+----- --------------
+!	&null_hpath&
+
+The number of name info structs is : 146
+
+InsOrder BitField SymTableIndex NextSyn SynParent Loc ChainType NextChain ChainParent FanOut DirExp ParExp ShareExp NodeName
+-------- -------- ------------- ------- --------- --- --------- --------- ----------- ------ ------ ------ -------- --------
+"	LGPw	!	"U	25	1	2	"M	#	:21	"%
+#	LGPw	!	"T	25	1	2	"L	$	:22	"&
+$	LGPw	!	"S	25	1	2	"K	%	:23	"'
+%	LGPw	!	"R	25	1	2	"J	+	:24	"(
+&	IGdW	!	:245	$I
+'	IGdW	!	:246	$J
+(	IGdW	!	:247	$K
+)	IGdW	!	:248	$L
+*	IGdW	!	:249	$M
++	LGPw	!	"Q	25	1	2	"I	6	:25	")
+,	IGdW	!	:250	$N
+-	IGdW	!	:251	$O
+.	IGdW	!	:252	$P
+/	IGdW	!	:253	$Q
+0	IGdW	!	:254	$R
+1	IGdW	!	:255	$S
+2	IGdW	!	:256	$T
+3	IGdW	!	:257	$U
+4	IGdW	!	:258	$V
+5	IGdW	!	:259	$W
+6	LGPw	!	"P	25	1	2	"H	A	:26	"*
+7	IGdW	!	:260	$X
+8	IGdW	!	:261	$Y
+9	IGdW	!	:262	$Z
+:	IGdW	!	:263	$[
+;	IGdW	!	:264	$\
+<	IGdW	!	:265	$]
+=	IGdW	!	:266	$^
+>	IGdW	!	:267	$_
+?	IGdW	!	:268	$`
+@	IGdW	!	:269	$a
+A	LGPw	!	"O	25	1	2	"G	L	:27	"+
+B	IGdW	!	:270	$b
+C	IGdW	!	:271	$c
+D	IGdW	!	:272	$d
+E	IGdW	!	:273	$e
+F	IGdW	!	:274	$f
+G	IGdW	!	:275	$g
+H	IGdW	!	:276	$h
+I	IGdW	!	:277	$i
+J	IGdW	!	:278	$j
+K	IGdW	!	:279	$k
+L	LGPw	!	"N	25	1	1	"F	:28	",
+M	IGdW	!	:280	$l
+N	IGdW	!	:281	$m
+O	IGdW	!	:282	$n
+P	IGdW	!	:283	$o
+Q	IGdW	!	:284	$p
+R	IGdW	!	:285	$q
+S	IGdW	!	:286	$r
+T	IGdW	!	:287	$s
+U	IGdW	!	:288	$t
+V	IGdW	!	:289	$u
+W	IGdW	!	:290	$v
+X	IGdW	!	:291	$w
+Y	IGdW	!	:292	$x
+Z	IGdW	!	:293	$y
+[	IGdW	!	:294	$z
+\	IGdW	!	:295	${
+]	IGdW	!	:296	$|
+^	IGdW	!	:297	$}
+_	IGdW	!	:298	$~
+`	IGdW	!	:307	%)
+a	IGdW	!	:308	%*
+b	IGdW	!	:309	%+
+c	IGdW	!	:310	%,
+d	IGdW	!	:311	%-
+e	IGdW	!	:312	%.
+f	IGdW	!	:313	%/
+g	IGdW	!	:314	%0
+h	IGdW	!	:315	%1
+i	IGdW	!	:316	%2
+j	IGdW	!	:317	%3
+k	IGdW	!	:318	%4
+l	IGdW	!	:319	%5
+m	IGdW	!	:320	%6
+n	IGdW	!	:321	%7
+o	IGdW	!	:322	%8
+p	IGdW	!	:323	%9
+q	IGdW	!	:324	%:
+r	IGdW	!	:325	%;
+s	IGdW	!	:326	%<
+t	IGdW	!	:327	%=
+u	IGdW	!	:328	%>
+v	IGdW	!	:329	%?
+w	IGdW	!	:330	%@
+x	IGdW	!	:331	%A
+y	IGdW	!	:332	%B
+z	IGdW	!	:333	%C
+{	IGdW	!	:334	%D
+|	IGdW	!	:335	%E
+}	IGdW	!	:336	%F
+~	IGdW	!	:337	%G
+"!	IGdW	!	:338	%H
+""	IGdW	!	:339	%I
+"#	IGdW	!	:340	%J
+"$	IGdW	!	:341	%K
+"%	IGdW	!	:342	%L
+"&	IGdW	!	:343	%M
+"'	IGdW	!	:344	%N
+"(	IGdW	!	:345	%O
+")	IGdW	!	:346	%P
+"*	IGdW	!	:347	%Q
+"+	IGdW	!	:348	%R
+",	IGdW	!	:349	%S
+"-	IGdW	!	:350	%T
+".	IGdW	!	:351	%U
+"/	IGdW	!	:352	%V
+"0	IGdW	!	:353	%W
+"1	IGdW	!	:354	%X
+"2	IGdW	!	:355	%Y
+"3	IGdW	!	:356	%Z
+"4	IGdW	!	:357	%[
+"5	IGdW	!	:358	%\
+"6	IGdW	!	:359	%]
+"7	IGdW	!	:360	%^
+"8	IeEA	!	29	1	:72	"X
+"9	IeEA	!	33	1	:92	"l
+":	(@\6H	!	12	1	8	L	A	6	+	%	$	#	"	clk	o
+";	(@\6H	!	12	1	8	L	A	6	+	%	$	#	"	clrn	q
+"<	"?%_n	!	14	1	1	L	D0	!	D0	z
+"=	"?%_n	!	14	1	1	A	D1	!	D1	y
+">	"?%_n	!	14	1	1	6	D2	!	D2	x
+"?	"?%_n	!	14	1	1	+	D3	!	D3	w
+"@	"?%_n	!	14	1	1	%	D4	!	D4	v
+"A	"?%_n	!	14	1	1	$	D5	!	D5	u
+"B	"?%_n	!	14	1	1	#	D6	!	D6	t
+"C	"?%_n	!	14	1	1	"	D7	!	D7	s
+"D	L8ef	!	13	1	1	"	dsr	r
+"E	L8ef	!	12	1	8	"	#	$	%	+	6	A	L	ldn	p
+"F	"<R?c	!	15	1	Q0	!	Q0	"$
+"G	"<R?c	!	15	1	Q1	!	Q1	"#
+"H	"<R?c	!	15	1	Q2	!	Q2	""
+"I	"<R?c	!	15	1	Q3	!	Q3	"!
+"J	"<R?c	!	15	1	Q4	!	Q4	~
+"K	"<R?c	!	15	1	Q5	!	Q5	}
+"L	"<R?c	!	15	1	Q6	!	Q6	|
+"M	"<R?c	!	15	1	Q7	!	Q7	{
+"N	"<;pW	!	L	sreg80	!	sreg80	",
+"O	"<;pW	!	A	sreg81	!	sreg81	"+
+"P	"<;pW	!	6	sreg82	!	sreg82	"*
+"Q	"<;pW	!	+	sreg83	!	sreg83	")
+"R	"<;pW	!	%	sreg84	!	sreg84	"(
+"S	"<;pW	!	$	sreg85	!	sreg85	"'
+"T	"<;pW	!	#	sreg86	!	sreg86	"&
+"U	"<;pW	!	"	sreg87	!	sreg87	"%
