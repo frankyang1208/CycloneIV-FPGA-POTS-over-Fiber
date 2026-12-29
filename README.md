@@ -6,7 +6,7 @@ This repository contains the first-generation FPGA development for a multi-chann
 
 The FPGA designs were developed using Quartus II version 11.0 and support single-channel, two-channel, and four-channel telephone products, each available with or without additional I/O.
 
-The platform connects complementary FXO and FXS telephone interfaces over 1×9 optical transceivers. FPGA-based bit synchronization is used to transmit and receive codec data and telephone signaling across the optical link.
+The platform supports both FXO-to-FXS telephone extension and FXS-to-FXS hotline communication over 1×9 optical transceivers. FPGA-based bit synchronization is used to transmit and receive codec data and telephone signaling across the optical link.
 
 The product family includes DIN-rail and board-level hardware configurations.
 
@@ -19,6 +19,7 @@ The product family includes DIN-rail and board-level hardware configurations.
 | Telephone channel options | 1, 2, or 4 POTS channels |
 | Additional I/O | Versions with or without additional I/O |
 | Telephone interfaces | FXO and FXS |
+| Connection modes | FXO-to-FXS telephone extension; FXS-to-FXS hotline |
 | Optical interface | 1×9 fiber optic transceiver |
 | Optical communication | Bit-synchronized serial data transmission and reception |
 | Transported information | Codec data and telephone signaling |
@@ -35,11 +36,11 @@ The product family includes DIN-rail and board-level hardware configurations.
 | Four-channel POTS | 4 | No |
 | Four-channel POTS + I/O | 4 | Yes |
 
-The platform supports six channel/feature configurations, with complementary FXO and FXS interfaces used for telephone extension over fiber.
+The platform supports six channel/feature configurations. FXO-to-FXS pairing supports telephone extension over fiber, while FXS-to-FXS pairing supports direct hotline communication.
 
 The additional I/O type, channel count, and physical layout are product-specific.
 
-## FXO and FXS Device Architecture
+## FXO-to-FXS Device Architecture
 
 - **FXO (Foreign Exchange Office):** Connects to an analog telephone line or an FXS port provided by a telephone system.
 - **FXS (Foreign Exchange Station):** Provides an analog telephone interface to telephone equipment.
@@ -67,6 +68,27 @@ The additional I/O type, channel count, and physical layout are product-specific
 ```
 
 The architecture supports complementary FXO and FXS devices configured for the required number of telephone channels.
+
+## FXS-to-FXS Hotline Mode
+
+The platform also supports a hotline configuration using two FXS endpoints connected over fiber. Each FXS device supplies the telephone interface for its local analog telephone, allowing direct point-to-point telephone communication without an external FXO telephone line or PBX.
+
+```text
+ Analog Telephone A                        Analog Telephone B
+          |                                          |
++---------+---------------+          +---------------+---------+
+| FXS Device A            |          | FXS Device B            |
+| Telephone Interface     |          | Telephone Interface     |
+| Codec + Cyclone IV FPGA |          | Codec + Cyclone IV FPGA |
+| 1x9 Optical Transceiver |          | 1x9 Optical Transceiver |
++------------+------------+          +------------+------------+
+             |                                    |
+             +====== Optical Fiber Link ==========+
+               Bidirectional Codec Data + Signaling
+                    FXS-to-FXS Hotline Mode
+```
+
+The FPGA-based link carries bidirectional codec data and hotline-related telephone signaling. The exact call initiation and ringing behavior is implementation-specific.
 
 ## Codec Data and Telephone Signaling
 
@@ -139,6 +161,7 @@ Folder names are preserved from the original repository. Descriptions are based 
 - Cyclone IV FPGA design and Quartus II project development.
 - One-, two-, and four-channel POTS product configurations.
 - FXO and FXS telephone interface integration.
+- FXO-to-FXS extension and FXS-to-FXS hotline support.
 - Telephone codec data acquisition and playback interfacing.
 - Telephone signaling transport and handling.
 - FPGA-based serial transmit and receive logic.
@@ -151,9 +174,10 @@ Folder names are preserved from the original repository. Descriptions are based 
 - Analog telephone extension over optical fiber
 - Industrial and utility telecommunications
 - FXO-to-FXS remote telephone connectivity
+- FXS-to-FXS point-to-point hotline communication
 - Multi-channel POTS signal transport
 - Telephone and auxiliary I/O extension
 
 ## Source Repository
 
-[Cyclone IV FPGA POTS over Fiber](https://github.com/frankyang1208/CycloneIV-FPGA-POTS-over-Fiber)
+[RLH_POTS_FPGA](https://github.com/frankyang1208/RLH_POTS_FPGA)
