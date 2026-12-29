@@ -156,4 +156,4 @@ Folder names are preserved from the original repository. Descriptions are based 
 
 ## Source Repository
 
-[RLH_POTS_FPGA](https://github.com/frankyang1208/CycloneIV-FPGA-POTS-over-Fiber)
+[Cyclone IV FPGA POTS over Fiber](https://github.com/frankyang1208/CycloneIV-FPGA-POTS-over-Fiber)
